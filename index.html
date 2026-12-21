@@ -11,9 +11,9 @@
 <style>
 :root{--bg:#040406;--fg:#fff;--g20:#27272a;--g40:#60606c;--g60:#9194a1;--g70:#abaebb;--g80:#c9cbd4;--g90:#e3e4e9;--s1:#0a0a0c;--s2:#111114;--s3:#1c1c20;--brand:#ff6601;--blue:#1f6bff;--green:#3ddc84;--red:#ff5b5b;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg)}
+html{background:var(--bg);overflow-x:clip}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth iframe{pointer-events:none}
-body{background:var(--bg);color:var(--fg);font-family:Urbanist,sans-serif;font-weight:400;width:1440px;margin:0 auto;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--fg);font-family:Urbanist,sans-serif;font-weight:400;width:1440px;margin:0 auto;-webkit-font-smoothing:antialiased}
 p{white-space:nowrap}
 img{display:block}
 h1,h2{font-weight:400}
@@ -563,6 +563,8 @@ html.mo:not(.ready) .hero *,html.mo:not(.ready) .nav{animation-play-state:paused
 
 /* footer laser */
 footer{position:relative;isolation:isolate;overflow:hidden}
+/* footer colour runs to both screen edges past the 1440px page */
+footer{border-image:linear-gradient(var(--g20) 0 1px,var(--s1) 1px) fill 0/0/0 100vmax}
 footer>*:not(#laser):not(.fglow){position:relative;z-index:1}
 #laser{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .fglow{position:absolute;z-index:0;left:50%;bottom:0;width:min(1180px,100%);height:420px;transform:translateX(-50%);pointer-events:none;background:radial-gradient(50% 75% at 50% 100%,#ff66013d,#ff660114 55%,#ff660100);filter:blur(40px)}

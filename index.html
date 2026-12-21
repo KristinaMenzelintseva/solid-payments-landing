@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solid Payments</title>
+<meta name="claude:search" content="A dark, responsive landing page for a payment orchestration platform called Solid Payments, built from a Figma design. It has a hero with a routing grid, product cards, feature panels, an integration mock-up, a live monitor chart, a blog and a footer, and reflows for tablets and phones with a menu button. Similar to a fintech or payment gateway marketing website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500&family=Inter:ital,wght@0,400;0,500;0,700;0,800;1,800&family=Inter+Tight:wght@300;400;600&family=Roboto+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#040406;--fg:#fff;--g20:#27272a;--g40:#60606c;--g60:#9194a1;--g70:#abaebb;--g80:#c9cbd4;--g90:#e3e4e9;--s1:#0a0a0c;--s2:#111114;--s3:#1c1c20;--brand:#ff6601;--blue:#1f6bff;--green:#3ddc84;--red:#ff5b5b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth iframe{pointer-events:none}
+body{background:var(--bg);color:var(--fg);font-family:Urbanist,sans-serif;font-weight:400;width:1440px;margin:0 auto;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+p{white-space:nowrap}
+img{display:block}
+h1,h2{font-weight:400}
+.ab{position:absolute}
+.fill{position:absolute;inset:0;width:100%;height:100%}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.row{display:flex}.col{display:flex;flex-direction:column}
+.wrap{white-space:normal}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.btn{display:flex;align-items:center;justify-content:center;height:44px;width:120px;padding:0 20px;font-weight:500;font-size:16px;line-height:1.5;letter-spacing:-.5px;white-space:nowrap;flex-shrink:0;cursor:pointer}
+.pri{background:var(--fg);color:var(--bg)}
+.out{border:1px solid var(--fg);color:var(--fg)}
+.logo{font-family:"Inter Tight",sans-serif;font-size:22.79px;line-height:22.79px;letter-spacing:-.6474px;white-space:nowrap}
+.logo b{font-weight:600;color:var(--brand)}.logo i{font-style:normal;font-weight:300;color:#fff}
+.badge{display:flex;align-items:center;gap:10px;padding:7px 12px;border:1px solid var(--g20);border-radius:6px;font-size:14px;line-height:1.375;letter-spacing:-.5px;align-self:flex-start;white-space:nowrap}
+.badge::before{content:"";flex-shrink:0;width:10px;height:10px;border-radius:2px;background:red;box-shadow:0 0 14px 2px var(--a,#ff000099),0 0 6px 1px var(--c,#ff0000cc)}
+.sec{padding:100px 40px;display:flex;flex-direction:column;align-items:flex-start}
+.bt{border-top:1px solid var(--g20)}
+.h2{font-size:52px;line-height:1.125;letter-spacing:-1px;white-space:normal}
+.lead{font-size:20px;line-height:1.375;color:var(--g70);white-space:normal}
+.head{display:flex;justify-content:space-between;align-items:flex-end;width:100%;padding:28px 0 80px}
+.w797{width:797px}.w504{width:504px}
+
+/* hero */
+.hero{position:relative;height:852px;overflow:hidden;background:var(--bg)}
+.stage{position:absolute;top:0;left:50%;width:1440px;height:852px;margin-left:-720px;pointer-events:none}
+.hcon{position:absolute;left:40px;top:655px;width:1360px;display:flex;flex-direction:column;gap:20px}
+.hcon h1{font-weight:500;font-size:72px;line-height:1.125;letter-spacing:-2px;white-space:nowrap}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;width:100%}
+.hrow>p{width:581px;font-size:16px;line-height:22px;letter-spacing:-.1px;color:var(--g60);white-space:normal}
+.nav{position:absolute;left:40px;top:10px;width:1360px;height:44px;display:flex;gap:4px;z-index:5}
+.navbar{flex:1;background:var(--s2);display:flex;align-items:center;justify-content:space-between;padding-left:24px;height:100%;position:relative}
+.links{display:flex;height:100%}
+.links a{display:flex;align-items:center;gap:2px;padding:0 20px;height:100%;font-weight:500;font-size:14px;line-height:1;letter-spacing:-.1px;color:#fff}
+.links a:hover{color:var(--g70)}
+.links a.on{color:var(--brand)}
+.dd{position:relative;height:100%;display:flex}
+.dd>a img{transition:transform .2s}
+.drop{position:absolute;top:100%;left:0;min-width:240px;background:var(--s2);border:1px solid var(--g20);padding:8px 0;display:none;flex-direction:column}
+.drop a{height:auto;padding:11px 20px;font-size:14px}
+.dd:hover .drop,.dd:focus-within .drop{display:flex}
+.dd.shut .drop{display:none}
+.dd:hover>a img,.dd:focus-within>a img{transform:rotate(180deg)}
+.nav{transition:transform .25s}
+.nav.stuck{position:fixed;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.nav.stuck.hid{transform:translateY(-70px)}
+section[id],footer{scroll-margin-top:0}
+.card{scroll-margin-top:70px}
+.ngap{width:56px;flex-shrink:0}
+.nbtn{height:44px;width:120px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;line-height:1;letter-spacing:-.5px;padding:0 24px;flex-shrink:0}
+.burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger i{width:18px;height:1.5px;background:#fff;transition:transform .2s}
+.nav.open .burger i:first-child{transform:translateY(3.25px) rotate(45deg)}
+.nav.open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+
+/* networks */
+.net{height:152px;padding:40px 40px 42px;gap:28px;border-bottom:1px solid var(--g20);font-family:Inter,sans-serif;color:var(--g60);display:flex;flex-direction:column}
+.net>p{font-family:Urbanist;font-size:13px;line-height:1;letter-spacing:-.5px;color:var(--g40)}
+.strip{display:flex;height:28px;width:100%;justify-content:space-between;align-items:center}
+.amex{height:28px;overflow:hidden;display:flex;align-items:center}
+
+/* platform */
+.plat{position:relative;padding:80px 40px 0;display:flex;flex-direction:column;align-items:flex-start}
+.vrule{position:absolute;left:40px;top:0;width:1px;height:651px;background:var(--g20)}
+.phead{padding-left:32px;display:flex;flex-direction:column}
+.ph2{display:flex;flex-direction:column;gap:4px;margin-top:20px;font-size:44px;line-height:1.125;letter-spacing:-1px}
+.ph2 .row{gap:6px;align-items:center}
+.mark{background:var(--brand);padding:0 4px 4px}
+.plead{margin-top:28px;width:576px;height:55px;letter-spacing:-.2px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-top:64px;border-left:1px solid var(--g20);border-top:1px solid var(--g20)}
+.card{height:379px;border-right:1px solid var(--g20);border-bottom:1px solid var(--g20);background:var(--bg);padding:26px 32px 24px;display:flex;flex-direction:column;gap:6px;position:relative}
+.ct{font-size:15px;line-height:1.25;color:var(--g40);letter-spacing:-.5px}
+.viz{height:200px;width:100%;position:relative;flex-shrink:0}
+.art{position:absolute;left:30px;top:0;width:330px;height:200px;overflow:hidden}
+.art p{position:absolute;line-height:normal;letter-spacing:-.5px;font-size:11.765px;white-space:nowrap}
+.cd{font-size:16px;line-height:1.375;letter-spacing:-.5px;color:var(--g80);width:352px;height:44px;white-space:normal;margin-top:auto}
+.cd b{font-weight:500;color:#fff}
+.sbar{display:flex;justify-content:space-between;width:100%;padding:14px 32px;border:1px solid var(--g20);border-top:0;font-size:13px;line-height:1;letter-spacing:-.5px;color:var(--g40)}
+.cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;border-left:1px solid var(--g20)}
+.cell{border:1px solid var(--g20);border-left:0;background:var(--bg);padding:24px 32px 26px;display:flex;flex-direction:column;gap:10px;letter-spacing:-.5px}
+.cell p:first-child{font-size:15px;line-height:1.25;color:var(--g40)}
+.cell p:last-child{font-weight:500;font-size:16px;line-height:1.375;white-space:normal}
+
+/* features */
+.whead{display:flex;gap:32px;align-items:flex-end;width:100%;padding:28px 0 80px;overflow:hidden}
+.whead .h2{height:117px}
+.whead .lead{height:83px;letter-spacing:-.2px;white-space:nowrap;flex-shrink:0;margin-left:42px}
+.tabs{display:flex;width:100%;border-bottom:1px solid var(--g20)}
+.tab{flex:1;height:64px;display:flex;align-items:center;justify-content:center;border:1px solid var(--g20);border-bottom:0;margin-right:-1px;font-size:20px;line-height:1.125;letter-spacing:-.5px;color:var(--g60);background:var(--bg);white-space:nowrap}
+.tab:last-child{margin-right:0}
+.tab.on{background:var(--s2);color:#fff}
+.feats{display:flex;flex-direction:column;width:100%}
+.feat{display:flex;height:590px;width:100%;scroll-margin-top:80px}
+.ftext{width:680px;flex-shrink:0;height:100%;border-left:1px solid var(--g20);border-bottom:1px solid var(--g20);padding:137px 96px 64px;display:flex;flex-direction:column;align-items:flex-start}
+.ftext.t{border-top:1px solid var(--g20)}
+.ftitle{font-size:28px;line-height:1.125;letter-spacing:-.5px;width:488px}
+.ftitle p{white-space:normal}
+.fp{font-size:16px;line-height:1.375;letter-spacing:-.2px;color:var(--g90);width:448px;height:110px;white-space:normal;margin-top:24px}
+.ftext .btn{margin-top:48px}
+.fvis{width:680px;flex-shrink:0;height:100%;border:1px solid var(--g20);background:var(--bg);position:relative;overflow:hidden}
+.tex{position:absolute;top:-1px;bottom:-1px;left:-1px;right:calc(-16.34% - 1.33px)}
+.blk{position:absolute}
+.mock{position:absolute;left:67px;width:544px;background:var(--s1);border:1px solid #2a2a2e;border-radius:6px;box-shadow:0 30px 60px #00000073;overflow:hidden;display:flex;flex-direction:column}
+.crumbs{display:flex;gap:8px;padding:14px 28px;border-bottom:1px solid var(--g20);font-size:13px;line-height:1.4;letter-spacing:-.5px;color:var(--g40)}
+.crumbs p:last-child{color:var(--g90)}
+.mbody{padding:22px 28px 28px;display:flex;flex-direction:column}
+.mt{font-size:22px;line-height:1.125;letter-spacing:-1px}
+.ms{font-size:13px;line-height:1.4;letter-spacing:-.5px;color:var(--g70);margin-top:8px;white-space:normal}
+.ml{font-size:12px;line-height:1.4;letter-spacing:-.5px;color:var(--g60);margin-top:18px;margin-bottom:8px}
+.metric{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #1d1d21}
+.metric p{width:130px;height:20px;font-size:14px;line-height:1.4;letter-spacing:-.5px;flex-shrink:0}
+.bar{flex:1;height:6px;background:var(--s3);border-radius:3px;overflow:hidden;position:relative}
+.bar i{position:absolute;left:0;top:0;height:6px;border-radius:3px;background:var(--brand)}
+.stat{width:6px;height:6px;position:relative;flex-shrink:0}
+.stat img{position:absolute;inset:-100%;width:300%;height:300%}
+.prow{display:flex;align-items:center;gap:12px;height:60px;padding:12px;background:var(--s2);border:1px solid var(--g20);margin-bottom:-1px}
+.prow:last-child{margin-bottom:0}
+.pic{width:36px;height:36px;border-radius:18px;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;letter-spacing:-.5px;color:var(--g60);flex-shrink:0}
+.ptx{flex:1;display:flex;flex-direction:column;gap:3px;letter-spacing:-.5px;overflow:hidden}
+.ptx p:first-child{font-weight:500;font-size:14px;line-height:1.375}
+.ptx p:last-child{font-size:12px;line-height:1.4;color:var(--g60)}
+.pill{padding:4px 6px;border-radius:3px;font-weight:500;font-size:12px;line-height:1.4;letter-spacing:-.5px;white-space:nowrap}
+.pill.g{background:#3ddb851f;color:var(--green)}.pill.r{background:#ff5c5c1f;color:var(--red)}
+.hatch{width:100%;height:64px;border-left:1px solid var(--g20);border-right:1px solid var(--g20);position:relative;overflow:hidden}
+
+/* multicurrency */
+.mchead{display:flex;justify-content:space-between;align-items:center;width:100%;padding:28px 0 48px}
+.mchead .h2{width:740px}
+.seg{display:flex;padding:4px;border:1px solid var(--g40)}
+.seg button{all:unset;position:relative;padding:10px 14px;font-family:"Roboto Mono",monospace;font-size:13px;line-height:1.375;letter-spacing:.8px;color:var(--g70);white-space:nowrap;cursor:pointer}
+.seg button.on{background:#fff;color:var(--bg)}
+.seg button:focus-visible{outline:1px solid var(--brand);outline-offset:-1px}
+.seg button i{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:0 50%}
+.seg button.on.run i{animation:segFill var(--dur,6s) linear forwards}
+.seg:hover button.on.run i,#currencies.hold .seg button.on.run i{animation-play-state:paused}
+@keyframes segFill{to{transform:scaleX(1)}}
+.mono{font-family:"Roboto Mono",monospace}
+#mch2,#mcbadge{transition:opacity .28s,filter .28s,translate .28s}
+#mch2.sw,#mcbadge.sw{opacity:0;filter:blur(6px);translate:0 -6px}
+.mcbody{display:flex;align-items:flex-end;padding-top:56px;width:100%}
+.mccopy{width:397px;height:460px;flex-shrink:0;display:grid}
+.mcp{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .5s,translate .7s var(--ease),filter .5s,visibility 0s .7s}
+.mcp:not(.on){opacity:0;translate:0 14px;filter:blur(6px);visibility:hidden;pointer-events:none}
+.mcp.on{transition-delay:.25s,.25s,.25s,0s}
+.mccopy .wrap{width:360px;font-size:16px;line-height:1.375;letter-spacing:-.2px;color:var(--g70)}
+.chips{gap:8px;font-size:13px;line-height:1.375;color:var(--g90)}
+.chips span{background:var(--s3);padding:6px 14px}
+.mcstage{width:963px;height:460px;flex-shrink:0;position:relative}
+.slide{position:absolute;left:0;top:0;width:538px;height:460px;overflow:hidden;transform-origin:0 0;transform:translate(566px,120px) scale(.738);opacity:0;pointer-events:none;
+  transition:transform 1.05s cubic-bezier(.7,0,.2,1),opacity .7s,filter .7s}
+.slide.is-main{transform:none;opacity:1;z-index:2}
+.slide.is-next{opacity:.4;z-index:1;pointer-events:auto;cursor:pointer}
+.slide.is-next:hover{opacity:.6}
+.slide.out{transform:translate(-36px,0) scale(.94);opacity:0;filter:blur(8px);z-index:3}
+.slide .win{position:absolute;width:452px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.g0{background:linear-gradient(to bottom,#1738d1,#a8a6f7)}
+.g1{background:linear-gradient(to bottom,#c24a00,#ffb47f)}
+.g2{background:linear-gradient(to bottom,#0b6e5c,#8fe3c9)}
+.g3{background:linear-gradient(to bottom,#2a2a33,#a3a5b3)}
+.regs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--g20)}
+.regs span{padding:10px;font-size:12px;line-height:1.375;letter-spacing:-.2px;color:var(--g90);border-right:1px solid var(--g20);border-bottom:1px solid var(--g20);display:flex;align-items:center;gap:6px}
+.regs span:nth-child(3n){border-right:0}.regs span:nth-last-child(-n+3){border-bottom:0}
+.regs span::before{content:"";width:5px;height:5px;background:var(--brand)}
+.scr .li.bad{background:#ff66011f}.scr .li.bad .tag{border-color:var(--brand);color:var(--brand)}.scr .li.bad .sq{background:var(--brand)}
+.scr .li.ok .tag{color:var(--green)}
+html.mo .slide.is-main .wbody>*{animation:blkIn .7s var(--ease) backwards}
+html.mo .slide.is-main .wbody>:nth-child(2){animation-delay:.12s}
+html.mo .slide.is-main .wbody>:nth-child(3){animation-delay:.22s}
+html.mo .slide.is-main .wbody>:nth-child(4){animation-delay:.3s}
+html.mo .slide.is-main .lst .li,html.mo .slide.is-main .regs span{animation:blkIn .6s var(--ease) backwards;animation-delay:calc(.4s + var(--k,0) * .09s)}
+html.mo .slide.is-main .scr .li.bad{animation:blkIn .6s var(--ease) backwards,badFlash 1.2s ease 1.1s}
+@keyframes badFlash{0%,100%{background:#ff66011f}30%{background:#ff660166}}
+.win{background:var(--s1);display:flex;flex-direction:column;overflow:hidden}
+.wbar{display:flex;align-items:center;gap:14px;padding:10px 12px;border-bottom:1px solid var(--g20)}
+.wcr{display:flex;gap:6px;font-size:12px;line-height:1.375;letter-spacing:-.2px;color:var(--g60)}
+.wcr p:last-child{color:var(--g90)}
+.wbody{display:flex;flex-direction:column;gap:12px;padding:16px 14px}
+.wt{font-weight:500;font-size:15px;line-height:1.375;letter-spacing:-.2px}
+.wt2{font-weight:500;font-size:14px;line-height:1.375;letter-spacing:-.2px}
+.dbox{display:flex;border:1px solid var(--g20);width:100%}
+.thumb{height:96px;background:var(--s2);border-right:1px solid var(--g20);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.meta{flex:1;padding:12px;display:flex;flex-direction:column;gap:10px}
+.meta div{display:flex;flex-direction:column;gap:2px}
+.meta small{font-size:10px;line-height:1.375;letter-spacing:-.2px;color:var(--g60);display:block}
+.meta span{font-size:12px;line-height:1.375;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
+.sq{background:var(--green);flex-shrink:0}
+.lst{border:1px solid var(--g20);width:100%;display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:10px;padding:8px 10px}
+.li+.li{border-top:1px solid var(--g20)}
+.li>p{flex:1;font-family:"Roboto Mono",monospace;font-size:12px;line-height:1.375}
+.tag{display:flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid var(--g40);font-size:10px;line-height:1.375;letter-spacing:-.2px;color:var(--g90)}
+.cur{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:1px solid var(--g40);font-size:13px;line-height:1.375;letter-spacing:-.2px}
+
+/* integration */
+.ibody{display:flex;width:100%;border:1px solid var(--g20)}
+.opts{width:480px;border-right:1px solid var(--g20);flex-shrink:0;display:flex;flex-direction:column}
+.opt{display:flex;gap:16px;padding:22px 28px;border-bottom:1px solid var(--g20);line-height:1.375;cursor:pointer}
+.opt:last-child{border-bottom:0}
+.opt>p{font-weight:500;font-size:13px;letter-spacing:-.2px;color:var(--g40)}
+.opt div{flex:1;display:flex;flex-direction:column;gap:4px}
+.opt div p:first-child{font-size:18px;letter-spacing:-.4px;color:var(--g80)}
+.opt div p:last-child{font-size:14px;letter-spacing:-.2px;color:var(--g60)}
+.opt.on{background:var(--s2)}
+.opt.on::before{content:"";width:2px;background:var(--brand);align-self:stretch}
+.opt.on>p{color:var(--brand)}.opt.on div p:first-child{color:#fff}
+.ivis{flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.browser{position:relative;width:640px;max-width:100%;background:var(--s1);border:1px solid var(--g20);box-shadow:0 24px 48px #00000073}
+
+/* monitor */
+.monitor{width:100%;background:var(--s1);border:1px solid var(--g20);display:flex;flex-direction:column}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 28px;border-bottom:1px solid var(--g20)}
+.mbody2{display:flex}
+.kpis{width:340px;border-right:1px solid var(--g20);flex-shrink:0;display:flex;flex-direction:column}
+.kpi{padding:22px 28px;border-bottom:1px solid var(--g20);display:flex;flex-direction:column;gap:6px}
+.kpi>p{font-size:12px;line-height:1.375;letter-spacing:.5px;color:var(--g60)}
+.kpi div{display:flex;gap:8px;align-items:baseline}
+.kpi b{font-weight:400;font-size:32px;line-height:1;letter-spacing:-.5px}
+.kpi span{font-size:13px;line-height:1.375;letter-spacing:-.2px;color:var(--g60)}
+.chart{flex:1;height:480px;position:relative;overflow:hidden}
+.gl{position:absolute;left:28px;width:964px;height:1px;background:var(--g20)}
+
+/* steps / blog */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-left:1px solid var(--g20);border-top:1px solid var(--g20)}
+.step{border-right:1px solid var(--g20);border-bottom:1px solid var(--g20);padding:32px 32px 40px;display:flex;flex-direction:column}
+.step .num{font-weight:500;font-size:14px;line-height:1.375;letter-spacing:-.2px;color:var(--g60)}
+.step h3{margin-top:140px;font-weight:400;font-size:32px;line-height:1.125;letter-spacing:-.5px}
+.step .wrap{margin-top:12px;font-size:16px;line-height:1.375;letter-spacing:-.2px;color:var(--g70)}
+.prog{display:flex;gap:4px}.prog i{width:24px;height:4px;background:var(--g20)}.prog i.o{background:var(--brand)}
+.post{border-right:1px solid var(--g20);border-bottom:1px solid var(--g20);display:flex;flex-direction:column}
+.pcov{height:280px;border-bottom:1px solid var(--g20);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.pbody{padding:28px 28px 32px;display:flex;flex-direction:column;gap:12px}
+.pbody>p:nth-child(1){font-size:13px;line-height:1.375;letter-spacing:-.2px;color:var(--g60);white-space:pre}
+.pbody>p:nth-child(2){font-size:22px;line-height:1.125;letter-spacing:-.5px;width:390px;max-width:100%;white-space:normal}
+.pbody>p:nth-child(3){font-size:15px;line-height:1.375;letter-spacing:-.2px;color:var(--g70);width:390px;max-width:100%;white-space:normal}
+.pbody>a{padding-top:12px;font-weight:500;font-size:15px;line-height:1.375;letter-spacing:-.2px;color:var(--brand);align-self:flex-start}
+
+/* cta */
+.cta{padding:0 40px 120px}
+.ctabox{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 80px}
+.ctapanel{position:relative;align-items:center;gap:32px;padding:64px 72px;background:var(--bg);border:1px solid var(--g20);box-shadow:0 24px 56px #00000066;z-index:1}
+.ctapanel .wrap{width:820px;max-width:100%;font-size:44px;line-height:1.125;letter-spacing:-1px;text-align:center}
+.acc{position:absolute;width:96px;height:96px}
+
+/* footer */
+footer{background:var(--s1);border-top:1px solid var(--g20);padding:80px 40px 40px;gap:80px;display:flex;flex-direction:column}
+.ftop{display:flex;justify-content:space-between;width:100%;gap:48px}
+.fbrand{width:360px;gap:20px;flex-shrink:0}
+.fbrand .wrap{width:320px;max-width:100%;font-size:15px;line-height:1.375;letter-spacing:-.2px;color:var(--g70)}
+.fcols{display:flex;gap:64px}
+.fcol{display:flex;flex-direction:column;gap:12px}
+.fcol p{font-weight:500;font-size:13px;line-height:1.375;letter-spacing:-.2px;color:var(--g60);margin-bottom:16px}
+.fcol a{font-size:15px;line-height:1.375;letter-spacing:-.2px;color:var(--g90);white-space:nowrap}
+.fcol a:hover,.flinks a:hover{color:#fff}
+.word{font-size:180px;line-height:.9;letter-spacing:-6px;color:var(--g20)}
+.fbot{display:flex;justify-content:space-between;align-items:center;width:100%;padding-top:24px;font-size:13px;line-height:1.375;letter-spacing:-.2px}
+.flinks{gap:24px;color:var(--g70)}
+
+/* ---------- tablet ---------- */
+@media (max-width:1099px){
+  html,body{overflow-x:hidden}
+  body{width:auto}
+  p{white-space:normal}
+  .sec{padding:80px 24px}
+  .h2{font-size:clamp(32px,5.4vw,52px)}
+  .lead{font-size:18px}
+  .head{flex-direction:column;align-items:flex-start;gap:24px;padding:24px 0 48px}
+  .w797,.w504{width:auto;max-width:640px}
+
+  .nav{left:16px;right:16px;width:auto}
+  .navbar{padding-right:4px}
+  .links{display:none}
+  .burger{display:flex}
+  .ngap,.nav .contact{display:none}
+  .nav.open .links{display:flex;flex-direction:column;position:absolute;top:48px;left:0;right:0;height:auto;background:var(--s2);border:1px solid var(--g20);padding:8px 0}
+  .nav.open .links a{height:auto;padding:14px 24px;font-size:16px}
+  .dd{height:auto;flex-direction:column}.dd .drop,.dd:hover .drop,.dd:focus-within .drop{display:none}.dd>a img{display:none}
+  .hero{height:auto;min-height:820px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 56px}
+  .stage{top:-20px}
+  .hcon{position:relative;left:auto;top:auto;width:auto}
+  .hcon h1{white-space:normal;font-size:clamp(40px,8vw,72px)}
+  .hrow{flex-direction:column;align-items:flex-start;gap:24px}
+  .hrow>p{width:auto;max-width:581px}
+
+  .net{height:auto;padding:32px 24px}
+  .strip{height:auto;flex-wrap:wrap;justify-content:center;gap:20px 48px}
+  .strip p{white-space:nowrap}
+
+  .plat{padding:72px 24px 0}
+  .vrule{display:none}
+  .phead{padding-left:0}
+  .ph2{font-size:clamp(32px,5.4vw,44px)}
+  .ph2 .row{flex-wrap:wrap}
+  .plead{width:auto;max-width:576px;height:auto}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:48px}
+  .card{height:auto;min-height:360px}
+  .cd{width:auto;max-width:352px;height:auto;padding-top:20px}
+  .art{left:50%;margin-left:-165px}
+  .cells{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+  .whead{flex-direction:column;align-items:flex-start;gap:20px;padding:24px 0 48px}
+  .whead .h2{height:auto}
+  .whead .lead{height:auto;white-space:normal;flex-shrink:1;margin-left:0;max-width:504px}
+  .whead .lead br{display:none}
+  .tabs{overflow-x:auto;scrollbar-width:none}
+  .tab{flex:1 0 auto;padding:0 24px;font-size:17px;height:56px}
+  .feat{flex-direction:column;height:auto}
+  .ftext{width:auto;height:auto;padding:56px 40px;border-right:1px solid var(--g20)}
+  .ftitle,.fp{width:auto;max-width:488px;height:auto}
+  .ftext .btn{margin-top:32px}
+  .fvis{width:auto;height:560px}
+  .mock{left:50%;transform:translateX(-50%);width:min(544px,calc(100% - 32px))}
+
+  .mchead{flex-direction:column;align-items:flex-start;gap:24px;padding:24px 0 40px}
+  .mchead .h2{width:auto}
+  .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .mcbody{flex-direction:column;align-items:stretch;gap:40px;padding-top:40px}
+  .mccopy{width:auto;height:auto}
+  .mcp{gap:32px}
+  .mccopy .wrap{width:auto;max-width:560px}
+  .mcstage{width:auto;height:460px;overflow:hidden;touch-action:pan-y}
+  .slide{width:100%;height:100%;transform:translateX(48px)}
+  .slide.is-next{opacity:0;pointer-events:none}
+  .slide.out{transform:translateX(-48px)}
+  .slide .win{width:min(452px,calc(100% - 32px))}
+
+  .ibody{flex-direction:column}
+  .opts{width:auto;border-right:0;border-bottom:1px solid var(--g20)}
+  .ivis{padding:56px 24px}
+
+  .mhead{flex-wrap:wrap;padding:16px 20px}
+  .mbody2{flex-direction:column}
+  .kpis{width:auto;border-right:0;flex-direction:row}
+  .kpi{flex:1;padding:20px}
+  .kpi+.kpi{border-left:1px solid var(--g20)}
+  .chartwrap{overflow:hidden}
+  .chart{flex:none;width:1018px}
+
+  .step .wrap{width:auto!important;max-width:380px}
+  .step h3{margin-top:96px;font-size:28px}
+  .blog .grid3{grid-template-columns:minmax(0,1fr)}
+  .blog .pbody>p:nth-child(2),.blog .pbody>p:nth-child(3){width:auto;max-width:640px}
+
+  .cta{padding:0 24px 80px}
+  .ctabox{padding:80px 32px}
+  .ctapanel{padding:48px 32px;max-width:100%}
+  .ctapanel .wrap{font-size:clamp(26px,4.4vw,44px)}
+  .acc.l{left:32px!important}.acc.r{right:32px!important}
+
+  footer{padding:64px 24px 32px;gap:56px}
+  .ftop{flex-direction:column}
+  .fbrand{width:auto}
+  .fcols{flex-wrap:wrap;gap:40px 56px}
+  .word{font-size:12.4vw;letter-spacing:-.033em}
+  .fbot{flex-direction:column;align-items:flex-start;gap:16px}
+  .flinks{flex-wrap:wrap;gap:12px 24px}
+}
+
+/* ---------- phone ---------- */
+@media (max-width:700px){
+  .sec{padding:64px 16px}
+  .lead{font-size:17px}
+  .nav{left:12px;right:12px}
+  .navbar{padding-left:16px}
+  .nav .getin{width:auto;padding:0 16px}
+  .hero{min-height:680px;padding:0 16px 40px}
+  .stage{top:-40px;transform:scale(.72);transform-origin:50% 0}
+  .hrow .row{width:100%}
+  .hrow .btn{flex:1}
+  .net{padding:28px 16px}
+  .strip{gap:16px 32px}
+  .plat{padding:56px 16px 0}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .card{min-height:0;padding:24px 20px}
+  .viz{height:172px}
+  .art{zoom:.86}
+  .sbar{padding:14px 20px}
+  .cells{grid-template-columns:minmax(0,1fr)}
+  .cell{padding:20px}
+  .ftext{padding:40px 20px}
+  .fvis{height:500px}
+  .mock{top:56px!important}
+  .mbody{padding:18px 18px 22px}
+  .crumbs{padding:12px 18px}
+  .metric p{width:96px}
+  .mcstage{height:440px}
+  .opt{padding:18px 20px}
+  .ivis{padding:40px 12px}
+  .kpis{flex-direction:column}
+  .kpi+.kpi{border-left:0}
+  .grid3{grid-template-columns:minmax(0,1fr)}
+  .step{padding:24px 20px 32px}
+  .step h3{margin-top:48px}
+  .pbody{padding:24px 20px 28px}
+  .pcov{height:240px}
+  .pcov .row span{padding:12px 12px!important}
+  .cta{padding:0 16px 64px}
+  .ctabox{padding:72px 16px}
+  .ctapanel{padding:40px 20px;gap:24px}
+  .acc{width:56px;height:56px}
+  .acc.l{left:16px!important}.acc.r{right:16px!important;bottom:-27px!important}
+  footer{padding:56px 16px 28px}
+  .fcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
+  .fcol a{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){.burger i{transition:none}}
+
+/* ===== micro-animations (all motion lives under html.mo; reduced-motion users get none) ===== */
+:root{--ease:cubic-bezier(.22,.8,.24,1)}
+.hcon h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.hcon h1 .w>span{display:inline-block}
+html.mo .hcon h1 .w>span{animation:wordUp 1.1s var(--ease) backwards;animation-delay:calc(.15s + var(--i) * .1s)}
+html.mo .hrow>p{animation:fadeUp .9s var(--ease) .55s backwards}
+html.mo .hrow .btn{animation:fadeUp .9s var(--ease) .7s backwards}
+html.mo .hrow .btn+.btn{animation-delay:.8s}
+html.mo .stage>img:first-child{animation:fadeIn 2.4s ease backwards}
+html.mo .stage>.hgrid .dots{animation:fadeIn 1.6s ease .1s backwards}
+html.mo .stage>p{animation:fadeIn 1.4s ease .9s backwards}
+html.mo .nav{animation:navIn .9s var(--ease) .25s backwards}
+@keyframes wordUp{from{transform:translateY(110%)}}
+@keyframes fadeUp{from{opacity:0;translate:0 20px}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes gridIn{from{opacity:0;scale:1.04}}
+@keyframes navIn{from{opacity:0;translate:0 -14px}}
+@keyframes dropIn{from{opacity:0;translate:0 -6px}}
+@keyframes growY{from{scale:1 0}}
+@keyframes pulse{50%{opacity:.45;scale:.82}}
+@keyframes ring{0%{box-shadow:0 0 0 0 #ff6601aa}100%{box-shadow:0 0 0 14px #ff660100}}
+@keyframes floatA{50%{translate:0 -10px}}
+@keyframes floatB{50%{translate:0 10px}}
+
+/* scroll reveal */
+html.mo [data-r]{opacity:0;translate:0 28px;filter:blur(10px);transition:opacity 1s var(--ease),translate 1s var(--ease),scale 1s var(--ease),filter 1s var(--ease);transition-delay:var(--d,0s)}
+html.mo [data-r=fade]{translate:none}
+html.mo [data-r=scale]{translate:0 16px;scale:.96}
+html.mo [data-r].in{opacity:1;translate:none;scale:none;filter:none}
+.h2 .ln{display:block}
+/* the reveal's transition list must not swallow the hover transitions below */
+html.mo .card[data-r],html.mo .cell[data-r],html.mo .post[data-r],html.mo .step[data-r],html.mo .opt[data-r]{transition:opacity 1s var(--ease) var(--d,0s),translate 1s var(--ease) var(--d,0s),scale 1s var(--ease) var(--d,0s),filter 1s var(--ease) var(--d,0s),background-color .4s var(--ease)}
+
+/* bars, progress, chart */
+html.mo .bar i{scale:0 1;transform-origin:left;transition:scale 1.4s var(--ease) calc(var(--d,0s) + .25s)}
+html.mo .in .bar i{scale:1}
+html.mo .prog i.o{scale:0 1;transform-origin:left;transition:scale .8s var(--ease) calc(var(--d,0s) + .45s)}
+html.mo .step.in .prog i.o{scale:1}
+html.mo .chart>.ab>img{clip-path:inset(-2px 100% -2px 0);transition:clip-path 2.4s cubic-bezier(.45,.05,.3,1) .2s}
+html.mo .chart>.ab:nth-child(6)>img{transition-delay:.5s}
+html.mo .chart.in>.ab>img{clip-path:inset(-2px 0 -2px 0)}
+html.mo .chart .mk{opacity:0;scale:0;transition:opacity .4s,scale .5s var(--ease) 2.2s}
+html.mo .chart.in .mk{opacity:1;scale:1;animation:ring 1.8s ease-out 2.8s infinite}
+
+/* loops */
+html.mo .badge::before{animation:pulse 2.4s ease-in-out infinite}
+html.mo .stat img,html.mo img[src$="ell_green.svg"]{animation:pulse 1.8s ease-in-out infinite}
+html.mo .acc.l{animation:floatA 6s ease-in-out infinite}
+html.mo .acc.r{animation:floatB 7s ease-in-out infinite}
+
+/* footer wordmark */
+.word span{display:inline-block;transition:color 1.2s}
+.word span:hover{color:var(--brand);transition:color 0s}
+html.mo .word span{translate:0 60%;opacity:0;transition:translate 1s var(--ease) calc(var(--i) * .04s),opacity 1s var(--ease) calc(var(--i) * .04s),color 1.2s}
+html.mo .word.in span{translate:none;opacity:1}
+html.mo .word.in span:hover{transition:color 0s}
+
+/* buttons */
+.btn{position:relative;isolation:isolate;overflow:hidden;transition:color .35s var(--ease),scale .2s var(--ease)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;scale:1 0;transform-origin:bottom;transition:scale .45s var(--ease)}
+.btn.pri::after{background:var(--brand)}
+.btn.out::after{background:#fff}
+.btn.pri:hover{color:#fff}.btn.out:hover{color:var(--bg)}
+.btn:hover::after{scale:1}
+.btn:active,.nbtn:active{scale:.97}
+.nbtn{transition:background-color .3s,color .3s,scale .2s var(--ease)}
+.nbtn.getin:hover{background:var(--brand)!important;color:#fff!important}
+.nbtn.contact:hover{background:var(--s3)!important}
+
+/* header */
+.logo i,.logo b{transition:color .3s}
+.logo:hover i{color:var(--g80)}
+.links a{transition:color .25s}
+.links>a,.dd>a{position:relative}
+.links>a::after,.dd>a::after{content:"";position:absolute;left:20px;right:20px;bottom:12px;height:1px;background:currentColor;scale:0 1;transform-origin:right;transition:scale .35s var(--ease)}
+.dd>a::after{right:36px}
+.links>a:hover::after,.dd>a:hover::after,.links a.on::after{scale:1;transform-origin:left}
+.dd:hover .drop,.dd:focus-within .drop{animation:dropIn .25s var(--ease)}
+.drop a{transition:color .2s,translate .3s var(--ease)}
+.drop a:hover{color:#fff;translate:4px 0}
+.burger i{transition:transform .3s var(--ease)}
+
+/* cards & lists */
+.card,.cell,.post,.step,.opt,.kpi,.tab,.seg button{transition:background-color .4s var(--ease),color .3s}
+.card:hover{background:var(--s1)}
+.card .art{transition:translate .7s var(--ease)}
+.card:hover .art{translate:0 -6px}
+.card .ct{transition:color .3s}.card:hover .ct{color:var(--brand)}
+.cell:hover{background:var(--s1)}
+.cell p{transition:translate .45s var(--ease),color .3s}
+.cell:hover p:first-child{color:var(--brand)}
+.cell:hover p:last-child{translate:6px 0}
+.tab:not(.on):hover{background:var(--s1);color:#fff}
+.feat .mock{transition:translate .8s var(--ease),box-shadow .8s var(--ease)}
+.feat:hover .mock{translate:0 -8px;box-shadow:0 40px 70px #0000008c}
+.seg button:not(.on):hover{color:#fff;background:var(--s2)}
+.li{transition:background-color .3s}.li:hover{background:var(--s2)}
+.opt:not(.on):hover{background:var(--s1)}
+.opt div p:first-child,.opt>p{transition:color .3s}
+.opt:hover div p:first-child{color:#fff}
+.opt.on::before{animation:growY .45s var(--ease);transform-origin:top}
+.kpi:hover{background:var(--s1)}
+.step .num,.step h3{transition:color .3s,translate .45s var(--ease)}
+.step:hover .num{color:var(--brand)}
+.step:hover h3{translate:6px 0}
+.post .pcov>img.cover{transition:scale 1s var(--ease)}
+.post:hover .pcov>img.cover{scale:1.06}
+.post .pcov>.row,.post .pcov>.col{transition:translate .6s var(--ease)}
+.post:hover .pcov>.row,.post:hover .pcov>.col{translate:0 -5px}
+.pbody>a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
+.post:hover .pbody>a,.pbody>a:hover{background-size:100% 1px}
+.strip.mq{position:relative;overflow:hidden;height:28px;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.strip .lt{position:absolute;left:0;top:0;height:28px;display:flex;align-items:center;gap:112px;will-change:transform}
+.strip .lt>*{flex:none;transition:color .35s}.strip .lt>*:hover{color:#fff}
+.fcol a,.flinks a{transition:color .25s,translate .35s var(--ease)}
+.fcol a:hover{translate:4px 0}
+.ctapanel{transition:translate .6s var(--ease),box-shadow .6s var(--ease)}
+.ctabox:hover .ctapanel{translate:0 -4px;box-shadow:0 34px 70px #00000080}
+@media (max-width:1099px){.links>a::after,.dd>a::after{display:none}.nav.open .links{animation:dropIn .3s var(--ease)}}
+
+/* preloader: progress line, wordmark, percent, then a two-layer curtain lifts */
+#ld{position:fixed;inset:0;z-index:9999}
+#ld.gone{display:none}
+#ld .cv{position:absolute;inset:0;will-change:transform}
+#ld .cv2{background:var(--brand)}
+#ld .cv1{background:var(--bg)}
+#ld .bar{position:absolute;left:0;top:0;height:2px;width:100%;background:var(--brand);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px #ff660173}
+#ld .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px}
+#ld .mid>span:not(.logo){font-size:13px;line-height:1;letter-spacing:.02em;color:var(--g60)}
+#ld .pc{margin-top:14px;min-width:4ch;text-align:center;font-family:"Roboto Mono",monospace;font-size:24px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+#ld .mid,#ld .bar{transition:opacity .45s cubic-bezier(.4,0,.2,1),filter .45s cubic-bezier(.4,0,.2,1)}
+#ld.done .mid,#ld.done .bar{opacity:0;filter:blur(6px)}
+#ld.lift .cv1{transition:transform .95s cubic-bezier(.76,0,.24,1);transform:translateY(-100%)}
+#ld.lift .cv2{transition:transform 1.05s cubic-bezier(.76,0,.24,1) .12s;transform:translateY(-100%)}
+html.mo:not(.ready) .hero *,html.mo:not(.ready) .nav{animation-play-state:paused!important}
+
+/* footer laser */
+footer{position:relative;isolation:isolate;overflow:hidden}
+footer>*:not(#laser):not(.fglow){position:relative;z-index:1}
+#laser{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.fglow{position:absolute;z-index:0;left:50%;bottom:0;width:min(1180px,100%);height:420px;transform:translateX(-50%);pointer-events:none;background:radial-gradient(50% 75% at 50% 100%,#ff66013d,#ff660114 55%,#ff660100);filter:blur(40px)}
+
+/* Why block: tabs indicator, live panels */
+.tabs{position:relative}
+.tind{position:absolute;bottom:0;left:0;height:2px;background:var(--brand);pointer-events:none;transition:left .5s var(--ease),width .5s var(--ease)}
+.cbtn{background:#fff;color:var(--bg);padding:7px 18px;border-radius:2px;font-weight:500;font-size:13px;line-height:1.4;letter-spacing:-.5px;flex-shrink:0;transition:background-color .25s,color .25s}
+.cbtn:hover{background:var(--brand);color:#fff}
+.cbtn.ld{background:var(--s3);color:var(--g70);cursor:default;animation:blinkTxt 1s ease-in-out infinite}
+.prow{transition:background-color .35s,border-color .35s}
+.prow.act{background:#1d1d22;border-color:#ff660166}
+.pill{transition:background-color .3s,color .3s}
+.pill.p{background:#ffffff10;color:var(--g60)}
+.pill.t{background:#ff66011f;color:var(--brand);animation:blinkTxt 1s ease-in-out infinite}
+.pill.pop{animation:pillPop .4s var(--ease)}
+.rdot{transition:background-color .3s}
+.routed .rdot{background:var(--green)!important;animation:none}
+.routed .rtxt{color:var(--green)!important}
+html.mo .rdot{animation:pulse 1.2s ease-in-out infinite}
+.bar i{transition:width 1.2s var(--ease)}
+html.mo .fvis.in .mock{animation:mockIn 1.1s var(--ease) .3s backwards}
+html.mo .fvis.in .blk{animation:blkIn .8s var(--ease) backwards;animation-delay:calc(.45s + var(--bi,0) * .09s)}
+@keyframes mockIn{from{opacity:0;translate:0 44px}}
+@keyframes blkIn{from{scale:0;opacity:0}}
+@keyframes blinkTxt{50%{opacity:.45}}
+@keyframes pillPop{0%{scale:.8}60%{scale:1.08}}
+
+/* product illustrations: micro-interactions on hover */
+.art>*{transition:translate .35s var(--ease),transform .5s var(--ease),color .3s}
+#p-opt:hover .art>.ab:nth-child(2){transform-origin:50% 100%;animation:growUp .7s var(--ease)}
+#p-opt:hover .art>.ab:nth-child(3){transform-origin:50% 100%;animation:growUp .8s var(--ease) .1s backwards;filter:drop-shadow(0 0 10px #ff660199)}
+#p-opt:hover .art>.ab:nth-child(4),#p-opt:hover .art>.ab:nth-child(5){animation:drawX 1.1s var(--ease) .15s backwards}
+#p-fx:hover .art>p.fxg{animation:wave .6s var(--ease) both;animation-delay:calc(var(--k) * .05s)}
+#p-fx .art>p.fxg{cursor:default}
+#p-fx .art>p.fxg:hover{color:var(--brand)!important;transform:scale(1.18)}
+#p-risk:hover .art>.ab:nth-child(7){animation:sway 1.8s ease-in-out infinite}
+#p-risk:hover .art>.ab:nth-child(8){animation:swayB 1.8s ease-in-out infinite}
+#p-fraud .art::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--brand),transparent);opacity:0;pointer-events:none}
+#p-fraud:hover .art::after{animation:scan 1.8s linear infinite}
+#p-fraud:hover .art>.ab:nth-child(9),#p-fraud:hover .art>.ab:nth-child(10),#p-fraud:hover .art>p:nth-child(11),#p-fraud:hover .art>p:nth-child(12){animation:shake .5s ease .6s}
+.cbx p{line-height:1.3}
+.cbx-id{left:0;top:6px;font-family:"Roboto Mono",monospace;font-size:11px!important;letter-spacing:.6px!important;color:var(--g60)}
+.cbx-amt{right:0;top:4px;font-size:14px!important;color:#fff}
+.cbx-rule{position:absolute;left:0;right:0;top:32px;height:1px;background:var(--g20)}
+.cbx-track,.cbx-fill{position:absolute;left:6px;right:12px;top:84px;height:1px;background:var(--g40)}
+.cbx-fill{background:var(--brand);height:2px;top:83.5px;transform-origin:0 50%;box-shadow:0 0 8px #ff660166}
+.cbx-n{position:absolute;left:var(--x);top:78px;width:12px;height:12px;border:1px solid var(--g60);background:var(--g60);box-sizing:border-box}
+.cbx-win{top:72px;width:24px;height:24px;margin-left:6px;border:0;background:var(--brand);display:flex;align-items:center;justify-content:center}
+.cbx-l{top:106px;font-size:11.5px!important;color:var(--g60)}
+.cbx-lw{color:#fff}
+.cbx-box{position:absolute;left:0;right:0;top:150px;height:40px;border:1px solid var(--g20);display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:12px;letter-spacing:-.3px;color:var(--g60)}
+.cbx-box b{font-weight:400;font-family:"Roboto Mono",monospace;color:var(--brand)}
+html.mo #p-cb.in .cbx-fill{animation:cbFill 1.4s cubic-bezier(.6,0,.2,1) .3s backwards}
+html.mo #p-cb.in .cbx-n{animation:cbNode .35s var(--ease) backwards;animation-delay:calc(.3s + var(--s) * .42s)}
+html.mo #p-cb.in .cbx-box b{animation:blkIn .5s var(--ease) 1.7s backwards}
+html.mo #p-cb:hover .cbx-fill{animation:cbFill2 1.2s cubic-bezier(.6,0,.2,1)}
+html.mo #p-cb:hover .cbx-n{animation:cbNode2 .35s var(--ease) backwards;animation-delay:calc(var(--s) * .36s)}
+html.mo #p-cb:hover .cbx-win{box-shadow:0 0 18px #ff660199}
+html.mo #p-cb:hover .cbx-box{border-color:#ff660166}
+.cbx-box,.cbx-win{transition:border-color .4s,box-shadow .4s}
+@keyframes cbFill{from{transform:scaleX(0)}}@keyframes cbFill2{from{transform:scaleX(0)}}
+@keyframes cbNode{from{background:var(--bg);border-color:var(--g40);scale:.6}}@keyframes cbNode2{from{background:var(--bg);border-color:var(--g40);scale:.6}}
+#p-mon:hover .art>.ab:nth-child(2){animation:drawX 1.4s cubic-bezier(.45,.05,.3,1)}
+#p-mon:hover .art>.ab:nth-child(3){animation:popIn .5s var(--ease) 1.2s backwards}
+html.mo #p-mon .art>.ab:nth-child(4){animation:pulse 1.6s ease-in-out infinite}
+@keyframes growUp{from{transform:scaleY(.35)}}
+@keyframes drawX{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}
+@keyframes wave{40%{transform:translateY(-5px)}}
+@keyframes sway{50%{transform:translateX(-7%)}}
+@keyframes swayB{50%{transform:translateX(-160%)}}
+@keyframes scan{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+@keyframes shake{20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+@keyframes popIn{from{transform:scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.art>*,.art::after{animation:none!important;transition:none!important}}
+/* spade-style edge rulers with a scroll marker */
+.ruler{position:fixed;top:0;bottom:0;width:12px;z-index:40;pointer-events:none;display:none;background:repeating-linear-gradient(to bottom,var(--g20) 0 1px,transparent 1px 24px);-webkit-mask-image:linear-gradient(90deg,#000 50%,transparent 50%);mask-image:linear-gradient(90deg,#000 50%,transparent 50%)}
+.ruler.r{right:0;-webkit-mask-image:linear-gradient(90deg,transparent 50%,#000 50%);mask-image:linear-gradient(90deg,transparent 50%,#000 50%)}
+.ruler.l{left:0}
+.rmk{position:fixed;z-index:41;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;pointer-events:none;display:none;top:0}
+.rmk.l{left:0;border-left:8px solid var(--brand)}.rmk.r{right:0;border-right:8px solid var(--brand)}
+html.mo .ruler,html.mo .rmk{display:block}
+@media (max-width:1099px){html.mo .ruler,html.mo .rmk{display:none}}
+/* corner brackets (crop marks) on hover */
+.post,.step,.cell{position:relative}
+.card::after,.post::after,.step::after,.cell::after{content:"";position:absolute;inset:10px;pointer-events:none;opacity:0;scale:1.05;transition:opacity .3s,scale .5s var(--ease);
+ background:linear-gradient(var(--brand),var(--brand)) 0 0/12px 1px no-repeat,linear-gradient(var(--brand),var(--brand)) 0 0/1px 12px no-repeat,
+ linear-gradient(var(--brand),var(--brand)) 100% 0/12px 1px no-repeat,linear-gradient(var(--brand),var(--brand)) 100% 0/1px 12px no-repeat,
+ linear-gradient(var(--brand),var(--brand)) 0 100%/12px 1px no-repeat,linear-gradient(var(--brand),var(--brand)) 0 100%/1px 12px no-repeat,
+ linear-gradient(var(--brand),var(--brand)) 100% 100%/12px 1px no-repeat,linear-gradient(var(--brand),var(--brand)) 100% 100%/1px 12px no-repeat}
+.card:hover::after,.post:hover::after,.step:hover::after,.cell:hover::after{opacity:1;scale:1}
+/* word-by-word highlight */
+.ctapanel .wrap .wd{transition:color .35s}
+html.mo .ctapanel .wrap .wd{color:var(--g40)}
+html.mo .ctapanel .wrap .wd.lit{color:#fff}
+/* speko-style pixel mosaic */
+.net{position:relative}
+.net>*{position:relative;z-index:1}
+.net>canvas.px{position:absolute;z-index:0;right:0;top:0;height:100%;width:50%;pointer-events:none}
+
+/* hero routing scheme: drawn from the active dot; hovering another dot redraws it from there */
+.hgrid .route>*{opacity:0}
+.hgrid .route path[stroke]{opacity:1;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600)}
+.hgrid .route.is-drawn .node-active{opacity:1;transition:opacity .18s ease;animation:nodePulse 2.4s ease-in-out infinite .8s}
+.hgrid .route.is-drawn path[stroke]{stroke-dashoffset:0;transition:stroke-dashoffset .45s cubic-bezier(.3,0,.2,1) var(--d,0s)}
+.hgrid .route.is-drawn>path:not([stroke]):not(.node-active){opacity:1;transition:opacity .3s ease var(--lbl,1s)}
+.hgrid .route.is-drawn>path[opacity="0.6"]:not([stroke]):not(.node-active){opacity:.6}
+.hgrid .node-active{transform-box:fill-box;transform-origin:center}
+@keyframes nodePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.hgrid .route.is-drawn path[stroke]{transition:none}.hgrid .route.is-drawn .node-active{animation:none}}
+</style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("mo")</script>
+</head>
+<body>
+<div class="ruler l" aria-hidden="true"></div><div class="ruler r" aria-hidden="true"></div><i class="rmk l" aria-hidden="true"></i><i class="rmk r" aria-hidden="true"></i>
+<div id="ld" role="status" aria-label="Loading SolidPayments">
+  <div class="cv cv2"></div>
+  <div class="cv cv1"><div class="bar"></div>
+    <div class="mid"><span class="logo"><b>Solid</b><i>Payments</i></span><span>Payment orchestration</span><div class="pc" aria-hidden="true">0%</div></div></div>
+</div>
+
+<!-- 1 · Hero -->
+<section class="hero" id="top">
+  <div class="stage" aria-hidden="true">
+    <img class="ab" src="a/dots.png" alt="" style="left:0;top:0;width:1440px;height:900px;object-fit:cover">
+    <svg class="ab hgrid" style="left:0;top:0" width="1440" height="852" viewBox="0 0 1440 852" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g class="dots">
+<path id="Vector_16" d="M256.1 454H254V456.1H256.1V454Z" fill="white" fill-opacity="0.49"/>
+<path id="Vector_17" d="M256.4 515.699H253.7V518.399H256.4V515.699Z" fill="white" fill-opacity="0.49"/>
+<path id="Vector_18" d="M256.3 577.699H253.7V580.299H256.3V577.699Z" fill="white" fill-opacity="0.38"/>
+<path id="Vector_19" d="M255.9 640.1H254.1V641.9H255.9V640.1Z" fill="white" fill-opacity="0.25"/>
+<path id="Vector_20" d="M317.8 330.1H316.1V331.8H317.8V330.1Z" fill="white" fill-opacity="0.46"/>
+<path id="Vector_21" d="M318.8 391.1H315.1V394.8H318.8V391.1Z" fill="white" fill-opacity="0.59"/>
+<path id="Vector_22" d="M319.6 452.4H314.4V457.6H319.6V452.4Z" fill="white" fill-opacity="0.69"/>
+<path id="Vector_23" d="M319.9 514H314V519.9H319.9V514Z" fill="white" fill-opacity="0.68"/>
+<path id="Vector_24" d="M319.9 576.1H314.1V581.9H319.9V576.1Z" fill="white" fill-opacity="0.53"/>
+<path id="Vector_25" d="M319.5 638.6H314.6V643.5H319.5V638.6Z" fill="white" fill-opacity="0.36"/>
+<path id="Vector_26" d="M318.7 701.4H315.4V704.7H318.7V701.4Z" fill="white" fill-opacity="0.19"/>
+<path id="Vector_27" d="M379.6 268.301H378.3V269.601H379.6V268.301Z" fill="white" fill-opacity="0.44"/>
+<path id="Vector_28" d="M381 329H377V333H381V329Z" fill="white" fill-opacity="0.61"/>
+<path id="Vector_29" d="M382.1 389.801H375.8V396.101H382.1V389.801Z" fill="white" fill-opacity="0.76"/>
+<path id="Vector_30" d="M383 450.9H374.9V459H383V450.9Z" fill="white" fill-opacity="0.88"/>
+<path id="Vector_31" d="M383.5 512.4H374.4V521.5H383.5V512.4Z" fill="white" fill-opacity="0.88"/>
+<path id="Vector_32" d="M383.5 574.5H374.5V583.5H383.5V574.5Z" fill="white" fill-opacity="0.68"/>
+<path id="Vector_33" d="M382.8 637.1H375.1V644.8H382.8V637.1Z" fill="white" fill-opacity="0.46"/>
+<path id="Vector_34" d="M381.9 700.1H376.1V705.9H381.9V700.1Z" fill="white" fill-opacity="0.25"/>
+<path id="Vector_35" d="M380.6 763.301H377.3V766.601H380.6V763.301Z" fill="white" fill-opacity="0.08"/>
+<path id="Vector_36" d="M442.4 267.6H439.6V270.4H442.4V267.6Z" fill="white" fill-opacity="0.53"/>
+<path id="Vector_37" d="M443.8 328.1H438.1V333.8H443.8V328.1Z" fill="white" fill-opacity="0.72"/>
+<path id="Vector_38" d="M445.2 388.699H436.7V397.199H445.2V388.699Z" fill="white" fill-opacity="0.9"/>
+<path id="Vector_39" d="M446.5 449.6H435.6V460.5H446.5V449.6Z" fill="white"/>
+<path id="Vector_40" d="M447.1 510.801H434.8V523.101H447.1V510.801Z" fill="white" fill-opacity="0.93"/>
+<path id="Vector_41" d="M447.1 573H435V585.1H447.1V573Z" fill="white" fill-opacity="0.73"/>
+<path id="Vector_42" d="M446.1 635.801H435.8V646.101H446.1V635.801Z" fill="white" fill-opacity="0.54"/>
+<path id="Vector_43" d="M444.9 699.1H437.1V706.9H444.9V699.1Z" fill="white" fill-opacity="0.29"/>
+<path id="Vector_44" d="M443.5 762.5H438.5V767.5H443.5V762.5Z" fill="white" fill-opacity="0.1"/>
+<path id="Vector_45" d="M442 826H440V828H442V826Z" fill="white" fill-opacity="0.04"/>
+<path id="Vector_46" d="M503.8 144.301H502.3V145.801H503.8V144.301Z" fill="white" fill-opacity="0.45"/>
+<path id="Vector_47" d="M504 205.9H501.9V208H504V205.9Z" fill="white" fill-opacity="0.49"/>
+<path id="Vector_48" d="M504.8 267.199H501.2V270.799H504.8V267.199Z" fill="white" fill-opacity="0.59"/>
+<path id="Vector_49" d="M506.4 327.6H499.6V334.4H506.4V327.6Z" fill="white" fill-opacity="0.79"/>
+<path id="Vector_50" d="M508 388H498V398H508V388Z" fill="white"/>
+<path id="Vector_51" d="M509.5 448.5H496.5V461.5H509.5V448.5Z" fill="white"/>
+<path id="Vector_52" d="M510.7 509.301H495.3V524.701H510.7V509.301Z" fill="white" fill-opacity="0.93"/>
+<path id="Vector_53" d="M510.4 571.5H495.5V586.4H510.4V571.5Z" fill="white" fill-opacity="0.73"/>
+<path id="Vector_54" d="M509.1 634.9H496.9V647.1H509.1V634.9Z" fill="white" fill-opacity="0.54"/>
+<path id="Vector_55" d="M507.6 698.4H498.4V707.6H507.6V698.4Z" fill="white" fill-opacity="0.32"/>
+<path id="Vector_56" d="M506 762H500V768H506V762Z" fill="white" fill-opacity="0.11"/>
+<path id="Vector_57" d="M504.4 825.6H501.6V828.4H504.4V825.6Z" fill="white" fill-opacity="0.04"/>
+<path id="Vector_58" d="M566.3 81.5996H563.6V84.2996H566.3V81.5996Z" fill="white" fill-opacity="0.53"/>
+<path id="Vector_59" d="M567 143H563V147H567V143Z" fill="white" fill-opacity="0.61"/>
+<path id="Vector_60" d="M567.4 204.6H562.6V209.4H567.4V204.6Z" fill="white" fill-opacity="0.66"/>
+<path id="Vector_61" d="M567.6 266.5H562.5V271.6H567.6V266.5Z" fill="white" fill-opacity="0.68"/>
+<path id="Vector_62" d="M568.5 327.5H561.5V334.5H568.5V327.5Z" fill="white" fill-opacity="0.81"/>
+<path id="Vector_63" d="M570.2 387.9H559.9V398.2H570.2V387.9Z" fill="white"/>
+<path id="Vector_64" d="M571.8 448.301H558.3V461.801H571.8V448.301Z" fill="white"/>
+<path id="Vector_65" d="M572.9 571.1H557.1V586.9H572.9V571.1Z" fill="white" fill-opacity="0.73"/>
+<path id="Vector_66" d="M571.3 634.699H558.7V647.299H571.3V634.699Z" fill="white" fill-opacity="0.54"/>
+<path id="Vector_67" d="M569.7 698.301H560.3V707.701H569.7V698.301Z" fill="white" fill-opacity="0.33"/>
+<path id="Vector_68" d="M568.1 761.9H561.9V768.1H568.1V761.9Z" fill="white" fill-opacity="0.11"/>
+<path id="Vector_69" d="M566.5 825.5H563.5V828.5H566.5V825.5Z" fill="white" fill-opacity="0.04"/>
+<path id="Vector_70" d="M629.4 80.5H624.5V85.4H629.4V80.5Z" fill="white" fill-opacity="0.67"/>
+<path id="Vector_71" d="M630.2 141.801H623.8V148.201H630.2V141.801Z" fill="white" fill-opacity="0.77"/>
+<path id="Vector_72" d="M630.7 203.301H623.3V210.701H630.7V203.301Z" fill="white" fill-opacity="0.83"/>
+<path id="Vector_73" d="M630.8 265.1H623.1V272.8H630.8V265.1Z" fill="white" fill-opacity="0.85"/>
+<path id="Vector_74" d="M630.7 327.301H623.3V334.701H630.7V327.301Z" fill="white" fill-opacity="0.83"/>
+<path id="Vector_75" d="M631.7 388.4H622.4V397.7H631.7V388.4Z" fill="white" fill-opacity="0.95"/>
+<path id="Vector_76" d="M632.9 449H621V460.9H632.9V449Z" fill="white"/>
+<path id="Vector_77" d="M633.9 510.199H620.2V523.899H633.9V510.199Z" fill="white" fill-opacity="0.93"/>
+<path id="Vector_78" d="M633.7 572.301H620.3V585.701H633.7V572.301Z" fill="white" fill-opacity="0.73"/>
+<path id="Vector_79" d="M632.7 635.4H621.4V646.7H632.7V635.4Z" fill="white" fill-opacity="0.54"/>
+<path id="Vector_80" d="M631.2 698.699H622.7V707.199H631.2V698.699Z" fill="white" fill-opacity="0.31"/>
+<path id="Vector_81" d="M629.7 762.199H624.2V767.699H629.7V762.199Z" fill="white" fill-opacity="0.1"/>
+<path id="Vector_82" d="M628.2 825.801H625.8V828.201H628.2V825.801Z" fill="white" fill-opacity="0.04"/>
+<path id="Vector_83" d="M692.4 79.5H685.5V86.4H692.4V79.5Z" fill="white" fill-opacity="0.8"/>
+<path id="Vector_84" d="M693.4 140.699H684.7V149.399H693.4V140.699Z" fill="white" fill-opacity="0.91"/>
+<path id="Vector_85" d="M693.9 202H684V211.9H693.9V202Z" fill="white"/>
+<path id="Vector_86" d="M694.2 263.801H683.8V274.201H694.2V263.801Z" fill="white"/>
+<path id="Vector_87" d="M694 326H684V336H694V326Z" fill="white"/>
+<path id="Vector_88" d="M693.3 388.6H684.6V397.3H693.3V388.6Z" fill="white" fill-opacity="0.92"/>
+<path id="Vector_89" d="M693.7 450.301H684.3V459.701H693.7V450.301Z" fill="white" fill-opacity="0.96"/>
+<path id="Vector_90" d="M694.3 511.801H683.8V522.301H694.3V511.801Z" fill="white" fill-opacity="0.93"/>
+<path id="Vector_91" d="M694.1 573.801H683.8V584.101H694.1V573.801Z" fill="white" fill-opacity="0.73"/>
+<path id="Vector_92" d="M693.5 636.6H684.6V645.5H693.5V636.6Z" fill="white" fill-opacity="0.5"/>
+<path id="Vector_93" d="M692.3 699.6H685.6V706.3H692.3V699.6Z" fill="white" fill-opacity="0.27"/>
+<path id="Vector_94" d="M691.1 763H687V767.1H691.1V763Z" fill="white" fill-opacity="0.09"/>
+<path id="Vector_95" d="M689.7 826.4H688.4V827.7H689.7V826.4Z" fill="white" fill-opacity="0.03"/>
+<path id="Vector_96" d="M755.2 78.6992H746.7V87.1992H755.2V78.6992Z" fill="white" fill-opacity="0.91"/>
+<path id="Vector_97" d="M756.3 139.6H745.6V150.3H756.3V139.6Z" fill="white"/>
+<path id="Vector_98" d="M757.2 200.801H744.8V213.201H757.2V200.801Z" fill="white"/>
+<path id="Vector_99" d="M757.5 262.4H744.4V275.5H757.5V262.4Z" fill="white"/>
+<path id="Vector_100" d="M757.2 324.801H744.8V337.201H757.2V324.801Z" fill="white"/>
+<path id="Vector_101" d="M756.4 387.6H745.6V398.4H756.4V387.6Z" fill="white"/>
+<path id="Vector_102" d="M755.3 450.699H746.7V459.299H755.3V450.699Z" fill="white" fill-opacity="0.91"/>
+<path id="Vector_103" d="M754.7 513.4H747.4V520.7H754.7V513.4Z" fill="white" fill-opacity="0.77"/>
+<path id="Vector_104" d="M754.6 575.4H747.4V582.6H754.6V575.4Z" fill="white" fill-opacity="0.6"/>
+<path id="Vector_105" d="M754 637.9H747.9V644H754V637.9Z" fill="white" fill-opacity="0.4"/>
+<path id="Vector_106" d="M753.2 700.801H748.8V705.201H753.2V700.801Z" fill="white" fill-opacity="0.22"/>
+<path id="Vector_107" d="M752 763.9H749.9V766H752V763.9Z" fill="white" fill-opacity="0.07"/>
+<path id="Vector_108" d="M817.8 78.1992H808.2V87.7992H817.8V78.1992Z" fill="white" fill-opacity="0.97"/>
+<path id="Vector_109" d="M819.1 138.9H806.9V151.1H819.1V138.9Z" fill="white"/>
+<path id="Vector_110" d="M820.3 199.801H805.8V214.301H820.3V199.801Z" fill="white"/>
+<path id="Vector_111" d="M820.9 261.1H805.1V276.9H820.9V261.1Z" fill="white"/>
+<path id="Vector_112" d="M820.3 323.699H805.7V338.299H820.3V323.699Z" fill="white"/>
+<path id="Vector_113" d="M819.1 386.9H806.9V399.1H819.1V386.9Z" fill="white"/>
+<path id="Vector_114" d="M817.9 450.199H808.2V459.899H817.9V450.199Z" fill="white" fill-opacity="0.98"/>
+<path id="Vector_115" d="M816.6 513.5H809.5V520.6H816.6V513.5Z" fill="white" fill-opacity="0.75"/>
+<path id="Vector_116" d="M815.2 576.801H810.8V581.201H815.2V576.801Z" fill="white" fill-opacity="0.47"/>
+<path id="Vector_117" d="M814.5 639.4H811.4V642.5H814.5V639.4Z" fill="white" fill-opacity="0.3"/>
+<path id="Vector_118" d="M813.8 702.1H812.1V703.8H813.8V702.1Z" fill="white" fill-opacity="0.16"/>
+<path id="Vector_119" d="M880 78.0996H870.1V87.9996H880V78.0996Z" fill="white" fill-opacity="0.99"/>
+<path id="Vector_120" d="M881.3 138.699H868.7V151.299H881.3V138.699Z" fill="white"/>
+<path id="Vector_121" d="M882.6 199.4H867.4V214.6H882.6V199.4Z" fill="white"/>
+<path id="Vector_122" d="M882.6 323.301H867.3V338.601H882.6V323.301Z" fill="white"/>
+<path id="Vector_123" d="M881.4 386.699H868.7V399.399H881.4V386.699Z" fill="white"/>
+<path id="Vector_124" d="M880 450H870V460H880V450Z" fill="white"/>
+<path id="Vector_125" d="M878.7 513.4H871.4V520.7H878.7V513.4Z" fill="white" fill-opacity="0.77"/>
+<path id="Vector_126" d="M877.3 576.699H872.7V581.299H877.3V576.699Z" fill="white" fill-opacity="0.48"/>
+<path id="Vector_127" d="M875.9 640H874V641.9H875.9V640Z" fill="white" fill-opacity="0.26"/>
+<path id="Vector_128" d="M941.6 78.3008H932.3V87.6008H941.6V78.3008Z" fill="white" fill-opacity="0.96"/>
+<path id="Vector_129" d="M942.8 139.1H931.1V150.8H942.8V139.1Z" fill="white"/>
+<path id="Vector_130" d="M943.9 200.1H930.1V213.9H943.9V200.1Z" fill="white"/>
+<path id="Vector_131" d="M944.4 261.6H929.6V276.4H944.4V261.6Z" fill="white"/>
+<path id="Vector_132" d="M944 324.1H930.1V338H944V324.1Z" fill="white"/>
+<path id="Vector_133" d="M942.9 387.1H931.1V398.9H942.9V387.1Z" fill="white"/>
+<path id="Vector_134" d="M941.7 450.301H932.3V459.701H941.7V450.301Z" fill="white" fill-opacity="0.96"/>
+<path id="Vector_135" d="M940.5 513.6H933.6V520.5H940.5V513.6Z" fill="white" fill-opacity="0.74"/>
+<path id="Vector_136" d="M939.2 576.9H934.9V581.2H939.2V576.9Z" fill="white" fill-opacity="0.46"/>
+<path id="Vector_137" d="M937.8 640.199H936.2V641.799H937.8V640.199Z" fill="white" fill-opacity="0.24"/>
+<path id="Vector_138" d="M1003 79H995V87H1003V79Z" fill="white" fill-opacity="0.87"/>
+<path id="Vector_139" d="M1004 140H994V150H1004V140Z" fill="white"/>
+<path id="Vector_140" d="M1004.8 201.199H993.2V212.799H1004.8V201.199Z" fill="white"/>
+<path id="Vector_141" d="M1005.1 262.9H992.9V275.1H1005.1V262.9Z" fill="white"/>
+<path id="Vector_142" d="M1004.8 325.199H993.2V336.799H1004.8V325.199Z" fill="white"/>
+<path id="Vector_143" d="M1004.1 388H994V398.1H1004.1V388Z" fill="white"/>
+<path id="Vector_144" d="M1003.1 451H995V459.1H1003.1V451Z" fill="white" fill-opacity="0.88"/>
+<path id="Vector_145" d="M1001.9 514.1H996.1V519.9H1001.9V514.1Z" fill="white" fill-opacity="0.68"/>
+<path id="Vector_146" d="M1000.7 577.301H997.3V580.701H1000.7V577.301Z" fill="white" fill-opacity="0.42"/>
+<path id="Vector_147" d="M1064.1 79.9004H1057.9V86.1004H1064.1V79.9004Z" fill="white" fill-opacity="0.76"/>
+<path id="Vector_148" d="M1065 141.1H1057.1V149H1065V141.1Z" fill="white" fill-opacity="0.86"/>
+<path id="Vector_149" d="M1065.5 202.5H1056.5V211.5H1065.5V202.5Z" fill="white" fill-opacity="0.94"/>
+<path id="Vector_150" d="M1065.8 264.301H1056.3V273.801H1065.8V264.301Z" fill="white" fill-opacity="0.97"/>
+<path id="Vector_151" d="M1065.6 326.5H1056.5V335.6H1065.6V326.5Z" fill="white" fill-opacity="0.94"/>
+<path id="Vector_152" d="M1064.9 389H1057V396.9H1064.9V389Z" fill="white" fill-opacity="0.87"/>
+<path id="Vector_153" d="M1064.1 451.801H1057.8V458.101H1064.1V451.801Z" fill="white" fill-opacity="0.76"/>
+<path id="Vector_154" d="M1063.1 514.801H1058.8V519.101H1063.1V514.801Z" fill="white" fill-opacity="0.59"/>
+<path id="Vector_155" d="M1062 577.9H1059.9V580H1062V577.9Z" fill="white" fill-opacity="0.36"/>
+<path id="Vector_156" d="M1125.1 80.9004H1120.9V85.1004H1125.1V80.9004Z" fill="white" fill-opacity="0.62"/>
+<path id="Vector_157" d="M1125.8 142.199H1120.2V147.799H1125.8V142.199Z" fill="white" fill-opacity="0.71"/>
+<path id="Vector_158" d="M1126.3 203.801H1119.8V210.301H1126.3V203.801Z" fill="white" fill-opacity="0.77"/>
+<path id="Vector_159" d="M1126.4 265.6H1119.6V272.4H1126.4V265.6Z" fill="white" fill-opacity="0.79"/>
+<path id="Vector_160" d="M1126.3 327.801H1119.8V334.301H1126.3V327.801Z" fill="white" fill-opacity="0.77"/>
+<path id="Vector_161" d="M1125.8 390.199H1120.2V395.799H1125.8V390.199Z" fill="white" fill-opacity="0.71"/>
+<path id="Vector_162" d="M1125.1 452.9H1120.9V457.1H1125.1V452.9Z" fill="white" fill-opacity="0.62"/>
+<path id="Vector_163" d="M1124.2 515.699H1121.7V518.199H1124.2V515.699Z" fill="white" fill-opacity="0.48"/>
+<path id="Vector_164" d="M1185.9 82H1184V83.9H1185.9V82Z" fill="white" fill-opacity="0.47"/>
+<path id="Vector_165" d="M1186.6 143.5H1183.5V146.6H1186.6V143.5Z" fill="white" fill-opacity="0.55"/>
+<path id="Vector_166" d="M1186.9 205.1H1183.1V208.9H1186.9V205.1Z" fill="white" fill-opacity="0.6"/>
+<path id="Vector_167" d="M1187 266.9H1182.9V271H1187V266.9Z" fill="white" fill-opacity="0.62"/>
+<path id="Vector_168" d="M1187 329.1H1183.1V333H1187V329.1Z" fill="white" fill-opacity="0.6"/>
+<path id="Vector_169" d="M1186.5 391.4H1183.4V394.5H1186.5V391.4Z" fill="white" fill-opacity="0.55"/>
+<path id="Vector_170" d="M1186 454H1184V456H1186V454Z" fill="white" fill-opacity="0.48"/>
+<path id="Vector_171" d="M1247.7 268.301H1246.3V269.701H1247.7V268.301Z" fill="white" fill-opacity="0.44"/>
+<path id="Vector_172" d="M1247.6 330.4H1246.4V331.6H1247.6V330.4Z" fill="white" fill-opacity="0.43"/>
+<path id="Vector_node1" d="M867 260H882.8V275.8H867Z" fill="white"/>
+<path id="Vector_node2" d="M558 509H571.7V522.7H558Z" fill="white"/>
+</g>
+<g class="route">
+<path id="Vector" d="M875 269L813 83" stroke="white" stroke-opacity="0.75"/>
+<path id="Vector_2" d="M875 269H1123" stroke="white" stroke-opacity="0.75"/>
+<path id="Vector_3" d="M875 269L689 331" stroke="white" stroke-opacity="0.75"/>
+<path id="Vector_4" d="M875 269L813 393" stroke="white" stroke-opacity="0.75"/>
+<path id="Vector_5" d="M875 269L937 455" stroke="white" stroke-opacity="0.75"/>
+<path id="Vector_6" d="M875 269L627 331" stroke="white" stroke-opacity="0.75"/>
+<path id="Vector_7" d="M875 269L627 393" stroke="white" stroke-opacity="0.75"/>
+<path id="node-active" class="node-active" d="M892 252H858V286H892V252Z" fill="#FF6601"/>
+<path id="acquirer C approved" d="M913.536 476H914.656V484H913.536L913.496 482.512C913.235 483.019 912.869 483.429 912.4 483.744C911.931 484.053 911.371 484.208 910.72 484.208C910.133 484.208 909.584 484.099 909.072 483.88C908.56 483.656 908.109 483.349 907.72 482.96C907.331 482.571 907.027 482.12 906.808 481.608C906.589 481.096 906.48 480.547 906.48 479.96C906.48 479.384 906.587 478.843 906.8 478.336C907.019 477.829 907.317 477.384 907.696 477C908.08 476.616 908.523 476.317 909.024 476.104C909.531 475.885 910.072 475.776 910.648 475.776C911.315 475.776 911.896 475.936 912.392 476.256C912.888 476.571 913.283 476.984 913.576 477.496L913.536 476ZM910.696 483.12C911.267 483.12 911.757 482.981 912.168 482.704C912.579 482.421 912.893 482.043 913.112 481.568C913.336 481.093 913.448 480.571 913.448 480C913.448 479.413 913.336 478.885 913.112 478.416C912.888 477.941 912.571 477.565 912.16 477.288C911.749 477.011 911.261 476.872 910.696 476.872C910.131 476.872 909.613 477.013 909.144 477.296C908.68 477.573 908.309 477.949 908.032 478.424C907.76 478.899 907.624 479.424 907.624 480C907.624 480.581 907.765 481.109 908.048 481.584C908.331 482.053 908.704 482.427 909.168 482.704C909.637 482.981 910.147 483.12 910.696 483.12ZM921.313 481.992L922.313 482.536C921.95 483.043 921.489 483.448 920.929 483.752C920.374 484.056 919.771 484.208 919.121 484.208C918.385 484.208 917.713 484.019 917.105 483.64C916.502 483.261 916.019 482.755 915.657 482.12C915.299 481.48 915.121 480.773 915.121 480C915.121 479.413 915.225 478.867 915.433 478.36C915.641 477.848 915.926 477.4 916.289 477.016C916.657 476.627 917.083 476.323 917.569 476.104C918.054 475.885 918.571 475.776 919.121 475.776C919.771 475.776 920.374 475.928 920.929 476.232C921.489 476.536 921.95 476.944 922.313 477.456L921.313 477.992C921.035 477.64 920.702 477.371 920.313 477.184C919.923 476.992 919.526 476.896 919.121 476.896C918.582 476.896 918.094 477.04 917.657 477.328C917.219 477.611 916.873 477.987 916.617 478.456C916.366 478.925 916.241 479.44 916.241 480C916.241 480.56 916.369 481.075 916.625 481.544C916.886 482.013 917.235 482.389 917.673 482.672C918.11 482.949 918.593 483.088 919.121 483.088C919.558 483.088 919.969 482.987 920.353 482.784C920.737 482.581 921.057 482.317 921.313 481.992ZM926.875 484.224C926.102 484.224 925.396 484.035 924.756 483.656C924.121 483.277 923.614 482.768 923.236 482.128C922.857 481.488 922.667 480.779 922.667 480C922.667 479.419 922.777 478.875 922.996 478.368C923.214 477.861 923.515 477.416 923.899 477.032C924.289 476.643 924.737 476.339 925.243 476.12C925.75 475.901 926.294 475.792 926.875 475.792C927.537 475.792 928.108 475.949 928.587 476.264C929.068 476.579 929.446 476.989 929.723 477.496V476H930.844V488H929.723V482.52C929.446 483.027 929.068 483.437 928.587 483.752C928.108 484.067 927.537 484.224 926.875 484.224ZM926.883 476.88C926.318 476.88 925.801 477.021 925.332 477.304C924.868 477.587 924.497 477.965 924.219 478.44C923.948 478.909 923.812 479.429 923.812 480C923.812 480.587 923.95 481.117 924.228 481.592C924.51 482.061 924.884 482.435 925.347 482.712C925.817 482.989 926.329 483.128 926.883 483.128C927.454 483.128 927.945 482.987 928.355 482.704C928.766 482.421 929.081 482.043 929.299 481.568C929.524 481.093 929.635 480.571 929.635 480C929.635 479.419 929.524 478.893 929.299 478.424C929.076 477.955 928.758 477.581 928.347 477.304C927.937 477.021 927.449 476.88 926.883 476.88ZM931.827 480.936V476H932.948V480.712C932.948 481.149 933.054 481.547 933.267 481.904C933.481 482.261 933.766 482.547 934.124 482.76C934.486 482.973 934.884 483.08 935.316 483.08C935.753 483.08 936.148 482.973 936.5 482.76C936.857 482.547 937.142 482.261 937.355 481.904C937.569 481.547 937.676 481.149 937.676 480.712V476H938.796L938.804 484H937.684L937.676 482.88C937.393 483.285 937.025 483.608 936.572 483.848C936.124 484.088 935.633 484.208 935.1 484.208C934.497 484.208 933.948 484.061 933.451 483.768C932.955 483.475 932.561 483.08 932.267 482.584C931.974 482.088 931.827 481.539 931.827 480.936ZM939.897 476H941.018V484H939.897V476ZM940.465 474.6C940.284 474.6 940.13 474.541 940.001 474.424C939.879 474.301 939.818 474.149 939.818 473.968C939.818 473.787 939.879 473.637 940.001 473.52C940.13 473.397 940.284 473.336 940.465 473.336C940.641 473.336 940.791 473.397 940.914 473.52C941.042 473.637 941.105 473.787 941.105 473.968C941.105 474.149 941.044 474.301 940.922 474.424C940.799 474.541 940.647 474.6 940.465 474.6ZM942.413 484V476H943.533V477.104C943.816 476.699 944.184 476.376 944.637 476.136C945.09 475.896 945.584 475.776 946.117 475.776C946.426 475.776 946.725 475.816 947.013 475.896L946.557 477.008C946.333 476.939 946.114 476.904 945.901 476.904C945.469 476.904 945.072 477.011 944.709 477.224C944.352 477.437 944.066 477.723 943.853 478.08C943.64 478.437 943.533 478.835 943.533 479.272V484H942.413ZM950.621 484.208C949.885 484.208 949.213 484.019 948.605 483.64C948.002 483.261 947.519 482.755 947.157 482.12C946.799 481.48 946.621 480.773 946.621 480C946.621 479.413 946.725 478.867 946.933 478.36C947.141 477.848 947.426 477.4 947.789 477.016C948.157 476.627 948.583 476.323 949.069 476.104C949.554 475.885 950.071 475.776 950.621 475.776C951.213 475.776 951.757 475.893 952.253 476.128C952.754 476.363 953.183 476.691 953.541 477.112C953.903 477.533 954.175 478.027 954.357 478.592C954.543 479.157 954.621 479.768 954.589 480.424H947.805C947.869 480.931 948.029 481.384 948.285 481.784C948.546 482.184 948.877 482.501 949.277 482.736C949.682 482.965 950.13 483.083 950.621 483.088C951.154 483.088 951.634 482.949 952.061 482.672C952.493 482.395 952.839 482.013 953.101 481.528L954.237 481.792C953.917 482.501 953.434 483.083 952.789 483.536C952.143 483.984 951.421 484.208 950.621 484.208ZM947.773 479.52H953.461C953.423 479.024 953.271 478.571 953.005 478.16C952.743 477.744 952.405 477.413 951.989 477.168C951.573 476.917 951.117 476.792 950.621 476.792C950.125 476.792 949.671 476.915 949.261 477.16C948.85 477.4 948.514 477.728 948.253 478.144C947.991 478.555 947.831 479.013 947.773 479.52ZM955.46 484V476H956.58V477.104C956.863 476.699 957.231 476.376 957.684 476.136C958.137 475.896 958.631 475.776 959.164 475.776C959.473 475.776 959.772 475.816 960.06 475.896L959.604 477.008C959.38 476.939 959.161 476.904 958.948 476.904C958.516 476.904 958.119 477.011 957.756 477.224C957.399 477.437 957.113 477.723 956.9 478.08C956.687 478.437 956.58 478.835 956.58 479.272V484H955.46ZM969.207 484.208C968.449 484.208 967.737 484.059 967.07 483.76C966.404 483.456 965.817 483.04 965.311 482.512C964.809 481.979 964.415 481.36 964.126 480.656C963.844 479.952 963.702 479.2 963.702 478.4C963.702 477.6 963.844 476.848 964.126 476.144C964.415 475.44 964.809 474.824 965.311 474.296C965.817 473.763 966.404 473.347 967.07 473.048C967.737 472.744 968.449 472.592 969.207 472.592C970.113 472.592 970.948 472.803 971.711 473.224C972.473 473.645 973.105 474.205 973.606 474.904L972.615 475.44C972.22 474.912 971.718 474.493 971.111 474.184C970.508 473.869 969.873 473.712 969.207 473.712C968.593 473.712 968.02 473.837 967.486 474.088C966.958 474.333 966.494 474.672 966.095 475.104C965.694 475.536 965.382 476.035 965.159 476.6C964.935 477.165 964.822 477.765 964.822 478.4C964.822 479.045 964.935 479.651 965.159 480.216C965.388 480.781 965.702 481.28 966.103 481.712C966.508 482.144 966.974 482.483 967.502 482.728C968.036 482.968 968.604 483.088 969.207 483.088C969.9 483.088 970.543 482.931 971.134 482.616C971.732 482.296 972.225 481.88 972.615 481.368L973.606 481.904C973.105 482.603 972.473 483.163 971.711 483.584C970.948 484 970.113 484.208 969.207 484.208ZM913.536 497H914.656V505H913.536L913.496 503.512C913.235 504.019 912.869 504.429 912.4 504.744C911.931 505.053 911.371 505.208 910.72 505.208C910.133 505.208 909.584 505.099 909.072 504.88C908.56 504.656 908.109 504.349 907.72 503.96C907.331 503.571 907.027 503.12 906.808 502.608C906.589 502.096 906.48 501.547 906.48 500.96C906.48 500.384 906.587 499.843 906.8 499.336C907.019 498.829 907.317 498.384 907.696 498C908.08 497.616 908.523 497.317 909.024 497.104C909.531 496.885 910.072 496.776 910.648 496.776C911.315 496.776 911.896 496.936 912.392 497.256C912.888 497.571 913.283 497.984 913.576 498.496L913.536 497ZM910.696 504.12C911.267 504.12 911.757 503.981 912.168 503.704C912.579 503.421 912.893 503.043 913.112 502.568C913.336 502.093 913.448 501.571 913.448 501C913.448 500.413 913.336 499.885 913.112 499.416C912.888 498.941 912.571 498.565 912.16 498.288C911.749 498.011 911.261 497.872 910.696 497.872C910.131 497.872 909.613 498.013 909.144 498.296C908.68 498.573 908.309 498.949 908.032 499.424C907.76 499.899 907.624 500.424 907.624 501C907.624 501.581 907.765 502.109 908.048 502.584C908.331 503.053 908.704 503.427 909.168 503.704C909.637 503.981 910.147 504.12 910.696 504.12ZM916.877 509H915.757V497H916.877V498.496C917.154 497.989 917.533 497.579 918.013 497.264C918.493 496.949 919.064 496.792 919.725 496.792C920.306 496.792 920.85 496.901 921.357 497.12C921.869 497.339 922.317 497.643 922.701 498.032C923.085 498.416 923.386 498.861 923.605 499.368C923.824 499.875 923.933 500.419 923.933 501C923.933 501.581 923.824 502.128 923.605 502.64C923.386 503.152 923.085 503.603 922.701 503.992C922.317 504.376 921.869 504.677 921.357 504.896C920.85 505.115 920.306 505.224 919.725 505.224C919.064 505.224 918.493 505.067 918.013 504.752C917.533 504.437 917.154 504.027 916.877 503.52V509ZM919.717 497.88C919.157 497.88 918.669 498.021 918.253 498.304C917.842 498.581 917.525 498.955 917.301 499.424C917.077 499.893 916.965 500.419 916.965 501C916.965 501.571 917.074 502.093 917.293 502.568C917.517 503.043 917.834 503.421 918.245 503.704C918.661 503.987 919.152 504.128 919.717 504.128C920.272 504.128 920.781 503.989 921.245 503.712C921.714 503.435 922.09 503.061 922.373 502.592C922.656 502.117 922.797 501.587 922.797 501C922.797 500.429 922.658 499.909 922.381 499.44C922.104 498.965 921.733 498.587 921.269 498.304C920.805 498.021 920.288 497.88 919.717 497.88ZM925.908 509H924.788V497H925.908V498.496C926.185 497.989 926.564 497.579 927.044 497.264C927.524 496.949 928.095 496.792 928.756 496.792C929.337 496.792 929.881 496.901 930.388 497.12C930.9 497.339 931.348 497.643 931.732 498.032C932.116 498.416 932.417 498.861 932.636 499.368C932.855 499.875 932.964 500.419 932.964 501C932.964 501.581 932.855 502.128 932.636 502.64C932.417 503.152 932.116 503.603 931.732 503.992C931.348 504.376 930.9 504.677 930.388 504.896C929.881 505.115 929.337 505.224 928.756 505.224C928.095 505.224 927.524 505.067 927.044 504.752C926.564 504.437 926.185 504.027 925.908 503.52V509ZM928.748 497.88C928.188 497.88 927.7 498.021 927.284 498.304C926.873 498.581 926.556 498.955 926.332 499.424C926.108 499.893 925.996 500.419 925.996 501C925.996 501.571 926.105 502.093 926.324 502.568C926.548 503.043 926.865 503.421 927.276 503.704C927.692 503.987 928.183 504.128 928.748 504.128C929.303 504.128 929.812 503.989 930.276 503.712C930.745 503.435 931.121 503.061 931.404 502.592C931.687 502.117 931.828 501.587 931.828 501C931.828 500.429 931.689 499.909 931.412 499.44C931.135 498.965 930.764 498.587 930.3 498.304C929.836 498.021 929.319 497.88 928.748 497.88ZM933.819 505V497H934.939V498.104C935.222 497.699 935.59 497.376 936.043 497.136C936.497 496.896 936.99 496.776 937.523 496.776C937.833 496.776 938.131 496.816 938.419 496.896L937.963 498.008C937.739 497.939 937.521 497.904 937.307 497.904C936.875 497.904 936.478 498.011 936.115 498.224C935.758 498.437 935.473 498.723 935.259 499.08C935.046 499.437 934.939 499.835 934.939 500.272V505H933.819ZM942.027 505.208C941.291 505.208 940.619 505.019 940.011 504.64C939.408 504.261 938.926 503.755 938.563 503.12C938.206 502.48 938.027 501.773 938.027 501C938.027 500.413 938.131 499.867 938.339 499.36C938.547 498.848 938.832 498.4 939.195 498.016C939.563 497.627 939.99 497.323 940.475 497.104C940.96 496.885 941.478 496.776 942.027 496.776C942.763 496.776 943.432 496.965 944.035 497.344C944.643 497.723 945.126 498.232 945.483 498.872C945.846 499.512 946.027 500.221 946.027 501C946.027 501.581 945.923 502.125 945.715 502.632C945.507 503.139 945.219 503.587 944.851 503.976C944.488 504.36 944.064 504.661 943.579 504.88C943.099 505.099 942.582 505.208 942.027 505.208ZM942.027 504.088C942.571 504.088 943.059 503.947 943.491 503.664C943.928 503.376 944.272 502.997 944.523 502.528C944.779 502.059 944.907 501.549 944.907 501C944.907 500.44 944.779 499.925 944.523 499.456C944.267 498.981 943.92 498.603 943.483 498.32C943.051 498.037 942.566 497.896 942.027 497.896C941.483 497.896 940.992 498.04 940.555 498.328C940.123 498.611 939.779 498.987 939.523 499.456C939.272 499.925 939.147 500.44 939.147 501C939.147 501.576 939.278 502.099 939.539 502.568C939.8 503.032 940.15 503.403 940.587 503.68C941.024 503.952 941.504 504.088 942.027 504.088ZM950.402 505H948.978L946.058 496.976H947.25L949.69 503.688L952.13 496.976H953.322L950.402 505ZM957.355 505.208C956.619 505.208 955.947 505.019 955.339 504.64C954.736 504.261 954.254 503.755 953.891 503.12C953.534 502.48 953.355 501.773 953.355 501C953.355 500.413 953.459 499.867 953.667 499.36C953.875 498.848 954.16 498.4 954.523 498.016C954.891 497.627 955.318 497.323 955.803 497.104C956.288 496.885 956.806 496.776 957.355 496.776C957.947 496.776 958.491 496.893 958.987 497.128C959.488 497.363 959.918 497.691 960.275 498.112C960.638 498.533 960.91 499.027 961.091 499.592C961.278 500.157 961.355 500.768 961.323 501.424H954.539C954.603 501.931 954.763 502.384 955.019 502.784C955.28 503.184 955.611 503.501 956.011 503.736C956.416 503.965 956.864 504.083 957.355 504.088C957.888 504.088 958.368 503.949 958.795 503.672C959.227 503.395 959.574 503.013 959.835 502.528L960.971 502.792C960.651 503.501 960.168 504.083 959.523 504.536C958.878 504.984 958.155 505.208 957.355 505.208ZM954.507 500.52H960.195C960.158 500.024 960.006 499.571 959.739 499.16C959.478 498.744 959.139 498.413 958.723 498.168C958.307 497.917 957.851 497.792 957.355 497.792C956.859 497.792 956.406 497.915 955.995 498.16C955.584 498.4 955.248 498.728 954.987 499.144C954.726 499.555 954.566 500.013 954.507 500.52ZM968.7 493H969.82V505H968.7V503.504C968.423 504.016 968.042 504.429 967.556 504.744C967.076 505.053 966.506 505.208 965.844 505.208C965.263 505.208 964.719 505.099 964.212 504.88C963.706 504.661 963.258 504.36 962.868 503.976C962.484 503.587 962.183 503.139 961.964 502.632C961.746 502.125 961.636 501.581 961.636 501C961.636 500.419 961.746 499.875 961.964 499.368C962.183 498.856 962.484 498.408 962.868 498.024C963.258 497.635 963.706 497.331 964.212 497.112C964.719 496.893 965.263 496.784 965.844 496.784C966.506 496.784 967.076 496.941 967.556 497.256C968.042 497.565 968.423 497.973 968.7 498.48V493ZM965.852 504.12C966.423 504.12 966.914 503.981 967.324 503.704C967.735 503.421 968.05 503.043 968.268 502.568C968.492 502.093 968.604 501.571 968.604 501C968.604 500.413 968.492 499.885 968.268 499.416C968.044 498.941 967.727 498.565 967.316 498.288C966.906 498.011 966.418 497.872 965.852 497.872C965.287 497.872 964.772 498.013 964.308 498.296C963.844 498.573 963.474 498.949 963.196 499.424C962.919 499.899 962.78 500.424 962.78 501C962.78 501.581 962.922 502.109 963.204 502.584C963.487 503.053 963.86 503.427 964.324 503.704C964.794 503.981 965.303 504.12 965.852 504.12Z" fill="white"/>
+<path id="routing status" opacity="0.6" d="M1138.96 263V255H1140.08V256.104C1140.36 255.699 1140.73 255.376 1141.18 255.136C1141.64 254.896 1142.13 254.776 1142.66 254.776C1142.97 254.776 1143.27 254.816 1143.56 254.896L1143.1 256.008C1142.88 255.939 1142.66 255.904 1142.45 255.904C1142.02 255.904 1141.62 256.011 1141.26 256.224C1140.9 256.437 1140.61 256.723 1140.4 257.08C1140.19 257.437 1140.08 257.835 1140.08 258.272V263H1138.96ZM1147.17 263.208C1146.43 263.208 1145.76 263.019 1145.15 262.64C1144.55 262.261 1144.07 261.755 1143.7 261.12C1143.35 260.48 1143.17 259.773 1143.17 259C1143.17 258.413 1143.27 257.867 1143.48 257.36C1143.69 256.848 1143.97 256.4 1144.34 256.016C1144.7 255.627 1145.13 255.323 1145.62 255.104C1146.1 254.885 1146.62 254.776 1147.17 254.776C1147.9 254.776 1148.57 254.965 1149.18 255.344C1149.78 255.723 1150.27 256.232 1150.62 256.872C1150.99 257.512 1151.17 258.221 1151.17 259C1151.17 259.581 1151.06 260.125 1150.86 260.632C1150.65 261.139 1150.36 261.587 1149.99 261.976C1149.63 262.36 1149.2 262.661 1148.72 262.88C1148.24 263.099 1147.72 263.208 1147.17 263.208ZM1147.17 262.088C1147.71 262.088 1148.2 261.947 1148.63 261.664C1149.07 261.376 1149.41 260.997 1149.66 260.528C1149.92 260.059 1150.05 259.549 1150.05 259C1150.05 258.44 1149.92 257.925 1149.66 257.456C1149.41 256.981 1149.06 256.603 1148.62 256.32C1148.19 256.037 1147.71 255.896 1147.17 255.896C1146.62 255.896 1146.13 256.04 1145.7 256.328C1145.26 256.611 1144.92 256.987 1144.66 257.456C1144.41 257.925 1144.29 258.44 1144.29 259C1144.29 259.576 1144.42 260.099 1144.68 260.568C1144.94 261.032 1145.29 261.403 1145.73 261.68C1146.16 261.952 1146.64 262.088 1147.17 262.088ZM1151.62 259.936V255H1152.74V259.712C1152.74 260.149 1152.85 260.547 1153.06 260.904C1153.28 261.261 1153.56 261.547 1153.92 261.76C1154.28 261.973 1154.68 262.08 1155.11 262.08C1155.55 262.08 1155.94 261.973 1156.3 261.76C1156.65 261.547 1156.94 261.261 1157.15 260.904C1157.37 260.547 1157.47 260.149 1157.47 259.712V255H1158.59L1158.6 263H1157.48L1157.47 261.88C1157.19 262.285 1156.82 262.608 1156.37 262.848C1155.92 263.088 1155.43 263.208 1154.9 263.208C1154.29 263.208 1153.74 263.061 1153.25 262.768C1152.75 262.475 1152.36 262.08 1152.06 261.584C1151.77 261.088 1151.62 260.539 1151.62 259.936ZM1163.78 256.12H1161.87L1161.86 263H1160.74L1160.75 256.12H1159.3V255H1160.75L1160.74 252.488H1161.86L1161.87 255H1163.78V256.12ZM1164.65 255H1165.77V263H1164.65V255ZM1165.22 253.6C1165.03 253.6 1164.88 253.541 1164.75 253.424C1164.63 253.301 1164.57 253.149 1164.57 252.968C1164.57 252.787 1164.63 252.637 1164.75 252.52C1164.88 252.397 1165.03 252.336 1165.22 252.336C1165.39 252.336 1165.54 252.397 1165.66 252.52C1165.79 252.637 1165.86 252.787 1165.86 252.968C1165.86 253.149 1165.79 253.301 1165.67 253.424C1165.55 253.541 1165.4 253.6 1165.22 253.6ZM1174.14 258.048V263H1173.02V258.272C1173.02 257.835 1172.91 257.437 1172.7 257.08C1172.49 256.723 1172.2 256.437 1171.84 256.224C1171.49 256.011 1171.09 255.904 1170.65 255.904C1170.22 255.904 1169.82 256.011 1169.46 256.224C1169.1 256.437 1168.82 256.723 1168.6 257.08C1168.39 257.437 1168.28 257.835 1168.28 258.272V263H1167.16V255H1168.28V256.104C1168.57 255.699 1168.93 255.376 1169.39 255.136C1169.84 254.896 1170.33 254.776 1170.87 254.776C1171.47 254.776 1172.02 254.923 1172.52 255.216C1173.01 255.509 1173.41 255.904 1173.7 256.4C1173.99 256.896 1174.14 257.445 1174.14 258.048ZM1181.44 255H1182.57V263.296C1182.57 263.808 1182.45 264.288 1182.23 264.736C1182.01 265.184 1181.71 265.576 1181.33 265.912C1180.96 266.253 1180.53 266.52 1180.05 266.712C1179.57 266.904 1179.07 267 1178.56 267C1178 267 1177.47 266.872 1176.95 266.616C1176.43 266.365 1175.98 266.029 1175.6 265.608C1175.22 265.187 1174.95 264.72 1174.79 264.208L1175.82 263.736C1175.92 264.136 1176.11 264.496 1176.39 264.816C1176.67 265.141 1177 265.397 1177.38 265.584C1177.76 265.776 1178.16 265.872 1178.56 265.872C1178.92 265.872 1179.28 265.803 1179.62 265.664C1179.97 265.531 1180.28 265.347 1180.55 265.112C1180.83 264.877 1181.05 264.603 1181.21 264.288C1181.37 263.979 1181.44 263.648 1181.44 263.296V261.528C1181.17 262.029 1180.79 262.435 1180.32 262.744C1179.85 263.053 1179.3 263.208 1178.68 263.208C1178.12 263.208 1177.59 263.099 1177.09 262.88C1176.6 262.661 1176.17 262.36 1175.8 261.976C1175.42 261.587 1175.13 261.139 1174.92 260.632C1174.71 260.125 1174.6 259.581 1174.6 259C1174.6 258.419 1174.71 257.875 1174.92 257.368C1175.13 256.856 1175.42 256.408 1175.8 256.024C1176.17 255.635 1176.6 255.331 1177.09 255.112C1177.59 254.893 1178.12 254.784 1178.68 254.784C1179.3 254.784 1179.85 254.939 1180.32 255.248C1180.79 255.552 1181.17 255.957 1181.44 256.464V255ZM1178.69 262.12C1179.24 262.12 1179.72 261.976 1180.12 261.688C1180.52 261.4 1180.83 261.019 1181.05 260.544C1181.27 260.069 1181.38 259.555 1181.38 259C1181.38 258.429 1181.27 257.909 1181.05 257.44C1180.83 256.965 1180.51 256.587 1180.11 256.304C1179.7 256.016 1179.23 255.872 1178.69 255.872C1178.14 255.872 1177.65 256.013 1177.2 256.296C1176.75 256.573 1176.4 256.949 1176.14 257.424C1175.88 257.899 1175.75 258.424 1175.75 259C1175.75 259.576 1175.88 260.101 1176.15 260.576C1176.42 261.045 1176.77 261.421 1177.21 261.704C1177.66 261.981 1178.15 262.12 1178.69 262.12ZM1141.43 284.152C1140.99 284.141 1140.57 284.061 1140.15 283.912C1139.74 283.763 1139.37 283.56 1139.06 283.304C1138.75 283.048 1138.53 282.757 1138.4 282.432L1139.37 282.016C1139.45 282.224 1139.61 282.416 1139.84 282.592C1140.07 282.763 1140.34 282.901 1140.64 283.008C1140.94 283.109 1141.23 283.16 1141.53 283.16C1141.85 283.16 1142.16 283.107 1142.44 283C1142.72 282.893 1142.95 282.741 1143.13 282.544C1143.31 282.341 1143.4 282.104 1143.4 281.832C1143.4 281.539 1143.3 281.309 1143.11 281.144C1142.92 280.973 1142.68 280.84 1142.38 280.744C1142.09 280.643 1141.79 280.547 1141.48 280.456C1140.91 280.301 1140.42 280.131 1139.98 279.944C1139.55 279.757 1139.21 279.52 1138.97 279.232C1138.73 278.939 1138.61 278.563 1138.61 278.104C1138.61 277.619 1138.74 277.2 1139.02 276.848C1139.29 276.491 1139.65 276.216 1140.1 276.024C1140.54 275.827 1141.02 275.728 1141.53 275.728C1142.18 275.728 1142.77 275.869 1143.3 276.152C1143.84 276.435 1144.23 276.811 1144.47 277.28L1143.57 277.816C1143.47 277.597 1143.32 277.408 1143.11 277.248C1142.9 277.088 1142.67 276.963 1142.4 276.872C1142.14 276.781 1141.87 276.733 1141.6 276.728C1141.26 276.723 1140.94 276.773 1140.65 276.88C1140.35 276.981 1140.12 277.133 1139.94 277.336C1139.76 277.539 1139.67 277.787 1139.67 278.08C1139.67 278.373 1139.76 278.597 1139.94 278.752C1140.11 278.901 1140.35 279.024 1140.65 279.12C1140.95 279.211 1141.29 279.317 1141.67 279.44C1142.16 279.595 1142.61 279.771 1143.04 279.968C1143.47 280.165 1143.81 280.411 1144.07 280.704C1144.33 280.997 1144.46 281.368 1144.46 281.816C1144.46 282.296 1144.31 282.715 1144.02 283.072C1143.74 283.429 1143.36 283.704 1142.9 283.896C1142.45 284.083 1141.95 284.168 1141.43 284.152ZM1149.42 277.12H1147.51L1147.5 284H1146.38L1146.39 277.12H1144.94V276H1146.39L1146.38 273.488H1147.5L1147.51 276H1149.42V277.12ZM1156.71 276H1157.83V284H1156.71L1156.67 282.512C1156.41 283.019 1156.04 283.429 1155.57 283.744C1155.1 284.053 1154.54 284.208 1153.89 284.208C1153.31 284.208 1152.76 284.099 1152.24 283.88C1151.73 283.656 1151.28 283.349 1150.89 282.96C1150.5 282.571 1150.2 282.12 1149.98 281.608C1149.76 281.096 1149.65 280.547 1149.65 279.96C1149.65 279.384 1149.76 278.843 1149.97 278.336C1150.19 277.829 1150.49 277.384 1150.87 277C1151.25 276.616 1151.69 276.317 1152.2 276.104C1152.7 275.885 1153.24 275.776 1153.82 275.776C1154.49 275.776 1155.07 275.936 1155.56 276.256C1156.06 276.571 1156.45 276.984 1156.75 277.496L1156.71 276ZM1153.87 283.12C1154.44 283.12 1154.93 282.981 1155.34 282.704C1155.75 282.421 1156.07 282.043 1156.28 281.568C1156.51 281.093 1156.62 280.571 1156.62 280C1156.62 279.413 1156.51 278.885 1156.28 278.416C1156.06 277.941 1155.74 277.565 1155.33 277.288C1154.92 277.011 1154.43 276.872 1153.87 276.872C1153.3 276.872 1152.79 277.013 1152.32 277.296C1151.85 277.573 1151.48 277.949 1151.2 278.424C1150.93 278.899 1150.8 279.424 1150.8 280C1150.8 280.581 1150.94 281.109 1151.22 281.584C1151.5 282.053 1151.88 282.427 1152.34 282.704C1152.81 282.981 1153.32 283.12 1153.87 283.12ZM1163.02 277.12H1161.1L1161.1 284H1159.98L1159.98 277.12H1158.54V276H1159.98L1159.98 273.488H1161.1L1161.1 276H1163.02V277.12ZM1163.62 280.936V276H1164.74V280.712C1164.74 281.149 1164.85 281.547 1165.06 281.904C1165.28 282.261 1165.56 282.547 1165.92 282.76C1166.28 282.973 1166.68 283.08 1167.11 283.08C1167.55 283.08 1167.94 282.973 1168.3 282.76C1168.65 282.547 1168.94 282.261 1169.15 281.904C1169.37 281.547 1169.47 281.149 1169.47 280.712V276H1170.59L1170.6 284H1169.48L1169.47 282.88C1169.19 283.285 1168.82 283.608 1168.37 283.848C1167.92 284.088 1167.43 284.208 1166.9 284.208C1166.29 284.208 1165.74 284.061 1165.25 283.768C1164.75 283.475 1164.36 283.08 1164.06 282.584C1163.77 282.088 1163.62 281.539 1163.62 280.936ZM1174.17 284.152C1173.73 284.141 1173.3 284.061 1172.89 283.912C1172.47 283.763 1172.11 283.56 1171.8 283.304C1171.49 283.048 1171.27 282.757 1171.13 282.432L1172.1 282.016C1172.19 282.224 1172.35 282.416 1172.57 282.592C1172.81 282.763 1173.08 282.901 1173.37 283.008C1173.67 283.109 1173.97 283.16 1174.26 283.16C1174.59 283.16 1174.89 283.107 1175.17 283C1175.46 282.893 1175.69 282.741 1175.86 282.544C1176.04 282.341 1176.13 282.104 1176.13 281.832C1176.13 281.539 1176.04 281.309 1175.85 281.144C1175.65 280.973 1175.41 280.84 1175.12 280.744C1174.83 280.643 1174.52 280.547 1174.21 280.456C1173.65 280.301 1173.15 280.131 1172.72 279.944C1172.29 279.757 1171.95 279.52 1171.7 279.232C1171.46 278.939 1171.34 278.563 1171.34 278.104C1171.34 277.619 1171.48 277.2 1171.75 276.848C1172.03 276.491 1172.39 276.216 1172.83 276.024C1173.28 275.827 1173.76 275.728 1174.26 275.728C1174.91 275.728 1175.51 275.869 1176.04 276.152C1176.58 276.435 1176.97 276.811 1177.21 277.28L1176.3 277.816C1176.21 277.597 1176.05 277.408 1175.85 277.248C1175.64 277.088 1175.4 276.963 1175.13 276.872C1174.87 276.781 1174.61 276.733 1174.33 276.728C1173.99 276.723 1173.68 276.773 1173.38 276.88C1173.09 276.981 1172.85 277.133 1172.67 277.336C1172.49 277.539 1172.41 277.787 1172.41 278.08C1172.41 278.373 1172.49 278.597 1172.67 278.752C1172.85 278.901 1173.08 279.024 1173.38 279.12C1173.69 279.211 1174.03 279.317 1174.41 279.44C1174.89 279.595 1175.35 279.771 1175.77 279.968C1176.2 280.165 1176.55 280.411 1176.81 280.704C1177.07 280.997 1177.2 281.368 1177.19 281.816C1177.19 282.296 1177.05 282.715 1176.76 283.072C1176.47 283.429 1176.1 283.704 1175.64 283.896C1175.18 284.083 1174.69 284.168 1174.17 284.152Z" fill="white"/>
+</g>
+</svg>
+    <div class="ab" style="left:0;top:534px;width:1440px;height:366px;background:linear-gradient(to bottom,#04040600 19%,#0404062b 45%,#040406 89%)"></div>
+  </div>
+  <div class="hcon">
+    <h1><span class="w"><span style="--i:0">Safe.</span></span> <span class="w"><span style="--i:1">Secure.</span></span> <span class="w"><span style="--i:2">Solid.</span></span></h1>
+    <div class="hrow">
+      <p>A smart, secure payment orchestration platform, intelligent routing, multi-currency accounts, and real-time control that powers global business growth.</p>
+      <div class="row" style="gap:12px"><a href="#cta" class="btn pri">Get in touch</a><a href="#platform" class="btn out">Learn more</a></div>
+    </div>
+  </div>
+  <header class="nav" id="nav">
+    <div class="navbar">
+      <a href="#top" class="logo" aria-label="SolidPayments — to top"><b>Solid</b><i>Payments</i></a>
+      <nav class="links" id="links">
+        <div class="dd"><a href="#platform" data-spy="platform" aria-haspopup="true">Products<img src="a/chevron.svg" alt="" width="14" height="14"></a>
+          <div class="drop"><a href="#p-opt">Payment optimization</a><a href="#p-fx">Multi-currencies</a><a href="#p-risk">Risk management</a><a href="#p-fraud">Fraud prevention</a><a href="#p-cb">Chargeback disputes</a><a href="#p-mon">Real-time monitoring</a></div></div>
+        <a href="#why" data-spy="why">Solutions</a><a href="#partners" data-spy="partners">Partners</a><a href="#blog" data-spy="blog">About Us</a><a href="#cta" data-spy="cta">Careers</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+    </div>
+    <div class="ngap"></div>
+    <a href="#cta" class="nbtn contact" style="background:var(--s2)">Contact Us</a>
+    <a href="#cta" class="nbtn getin" style="background:#fff;color:var(--bg)">Get in touch</a>
+  </header>
+</section>
+
+<!-- 2 · Networks -->
+<section class="net" id="partners">
+  <p>CONNECTED WITH THE NETWORKS YOU TRUST</p>
+  <div class="strip">
+    <p style="font-weight:800;font-style:italic;font-size:29px;letter-spacing:-.02em">VISA</p>
+    <div class="row" style="gap:9px;align-items:center"><img src="a/mc.svg" alt="" width="38" height="24"><p style="font-weight:500;font-size:21px;letter-spacing:-.04em">mastercard</p></div>
+    <div class="amex"><div style="border:2px solid var(--g60);padding:5px 7px"><p style="font-weight:800;font-size:15px;letter-spacing:.06em">AMERICAN EXPRESS</p></div></div>
+    <p style="font-size:21px;letter-spacing:-.03em"><b style="font-weight:700">Union</b>Pay</p>
+    <p style="font-weight:800;font-size:24px;letter-spacing:.02em">JCB</p>
+    <div class="row" style="gap:5px;align-items:center"><img src="a/apple.svg" alt="" width="20" height="24"><p style="font-weight:500;font-size:22px;letter-spacing:-.03em">Pay</p></div>
+  </div>
+</section>
+
+<!-- 3 · Platform -->
+<section id="platform" class="plat">
+  <div class="vrule"></div>
+  <div class="phead">
+    <p style="font-size:14px;line-height:1.375;letter-spacing:-.5px;color:var(--g60)">BUILT TO SIMPLIFY</p>
+    <h2 class="ph2">
+      <span class="row"><span>A solid</span><span class="mark">payment processing</span></span>
+      <span class="row"><span class="mark">platform</span></span>
+    </h2>
+    <p class="lead plead">Every product you need to accept, optimize, and protect payments, orchestrated on one intelligent system.</p>
+  </div>
+  <div class="cards">
+    <div class="card" id="p-opt"><p class="ct">Payment optimization</p>
+      <div class="viz"><div class="art">
+        <div class="ab" style="inset:17.65% .09% 11.76% .09%"><img class="ab" src="a/c_g.svg" alt="" style="inset:-.42% 0;width:100%;height:100.84%"></div>
+        <div class="ab" style="inset:25.88% 17.91% 11.76% 5.08%"><img class="fill" src="a/c_g1.svg" alt=""></div>
+        <div class="ab" style="inset:12.94% 4.37% 11.76% 86.36%"><img class="fill" src="a/c_v.svg" alt=""></div>
+        <div class="ab" style="inset:9.41% 9% 45.88% 9.71%"><img class="ab" src="a/c_v1.svg" alt="" style="top:-.68%;bottom:-.75%;left:0;right:-.13%;width:100.13%;height:101.43%"></div>
+        <div class="ab" style="inset:20.59% 21.48% 44.12% 8.65%"><img class="fill" src="a/c_g2.svg" alt=""></div>
+        <p style="inset:1.18% 66.27% 91.82% .09%;color:#60606c">retry → route → approve</p>
+      </div></div>
+      <p class="cd"><b>Smart routing and retries</b> that lift authorization rates on every transaction.</p>
+    </div>
+    <div class="card" id="p-fx"><p class="ct">Multi-currencies</p>
+      <div class="viz"><div class="art">
+        <div class="ab" style="inset:11.76% 4.37% 17.65% 7.22%"><img class="ab" src="a/c_g3.svg" alt="" style="top:-.42%;left:-.2%;width:100.4%;height:100.84%"></div>
+        <div class="ab" style="inset:49.41% 50% 17.65% 30.04%"><img class="fill" src="a/c_v2.svg" alt=""></div>
+        <div class="ab" style="inset:11.76% 4.37% 55.29% 75.67%"><img class="fill" src="a/c_v3.svg" alt=""></div>
+        <p style="inset:18.82% 80.32% 64.18% 14.53%;font-size:28.235px;text-align:center;color:#60606c">£</p>
+        <p style="inset:18.82% 57.5% 64.18% 37.04%;font-size:28.235px;text-align:center;color:#9194a1">¥</p>
+        <p style="inset:18.82% 34.69% 64.18% 60.16%;font-size:28.235px;text-align:center;color:#60606c">₣</p>
+        <p style="inset:18.82% 11.87% 64.18% 82.98%;font-size:28.235px;text-align:center;color:#fff">€</p>
+        <p style="inset:56.47% 80.32% 26.53% 14.53%;font-size:28.235px;text-align:center;color:#60606c">₹</p>
+        <p style="inset:56.47% 57.5% 26.53% 37.34%;font-size:28.235px;text-align:center;color:#000">$</p>
+        <p style="inset:56.47% 31.73% 26.53% 57.36%;font-size:28.235px;text-align:center;color:#9194a1">A$</p>
+        <p style="inset:56.47% 9.52% 26.53% 80.78%;font-size:28.235px;text-align:center;color:#60606c">R$</p>
+        <p style="inset:89.41% 63.08% 3.59% 7.22%;color:#60606c">IBAN · 60+ currencies</p>
+      </div></div>
+      <p class="cd"><b>Accept, hold, and sett</b>le in 60+ currencies with dedicated IBANs.</p>
+    </div>
+    <div class="card" id="p-risk"><p class="ct">Risk management</p>
+      <div class="viz"><div class="art">
+        <p style="inset:7.06% 89% 85.94% .09%;color:#9194a1">velocity</p>
+        <p style="inset:30.59% 79% 62.41% .09%;color:#9194a1">geo mismatch</p>
+        <p style="inset:54.12% 88.4% 38.88% .09%;color:#9194a1">amount</p>
+        <p style="inset:77.65% 90.21% 15.35% .09%;color:#9194a1">device</p>
+        <div class="ab" style="inset:10.59% 1.52% 18.82% 34.31%"><img class="ab" src="a/c_g4.svg" alt="" style="top:-.83%;left:0;width:100%;height:101.66%"></div>
+        <div class="ab" style="inset:10.59% 12.21% 18.82% 34.31%"><img class="ab" src="a/c_g5.svg" alt="" style="top:-.83%;left:0;width:100%;height:101.66%"></div>
+        <div class="ab" style="inset:7.65% 21.12% 15.88% 53.92%"><img class="fill" src="a/c_g6.svg" alt=""></div>
+        <div class="ab" style="inset:54.71% 10.43% 39.41% 86.01%"><img class="fill" src="a/c_v4.svg" alt=""></div>
+        <p style="inset:91.76% 18.72% 1.24% 34.31%;color:#60606c">approval ◂──────▸ exposure</p>
+      </div></div>
+      <p class="cd"><b>Configurable rules and scoring </b>that balance approval and exposure.</p>
+    </div>
+    <div class="card" id="p-fraud"><p class="ct">Fraud prevention</p>
+      <div class="viz"><div class="art">
+        <div class="ab" style="inset:8.24% .27% 72.94% .27%"><img class="ab" src="a/c_v5.svg" alt="" style="top:-1.56%;left:-.18%;width:100.36%;height:103.12%"></div>
+        <div class="ab" style="inset:14.71% 92.78% 79.41% 3.65%"><img class="fill" src="a/c_v6.svg" alt=""></div>
+        <p style="inset:13.53% 64.37% 78.47% 10.78%;font-size:12.941px;color:#c9cbd4">Returning buyer</p>
+        <p style="inset:14.12% 3.8% 78.88% 79.84%;color:#3ddc84;text-align:right">APPROVED</p>
+        <div class="ab" style="inset:31.76% .27% 49.41% .27%"><img class="ab" src="a/c_v5.svg" alt="" style="top:-1.56%;left:-.18%;width:100.36%;height:103.12%"></div>
+        <div class="ab" style="inset:38.24% 92.78% 55.88% 3.65%"><img class="fill" src="a/c_v6.svg" alt=""></div>
+        <p style="inset:37.06% 65.88% 54.94% 10.78%;font-size:12.941px;color:#c9cbd4">New customer</p>
+        <p style="inset:37.65% 3.8% 55.35% 79.84%;color:#3ddc84;text-align:right">APPROVED</p>
+        <div class="ab" style="inset:55.29% .27% 25.88% .27%"><img class="fill" src="a/c_v7.svg" alt=""></div>
+        <div class="ab" style="inset:61.76% 92.78% 32.35% 3.65%"><img class="fill" src="a/c_v8.svg" alt=""></div>
+        <p style="inset:60.59% 57.09% 31.41% 10.78%;font-size:12.941px;color:#fff">Card testing pattern</p>
+        <p style="inset:61.18% 3.78% 31.82% 81.98%;color:#fff;text-align:right">BLOCKED</p>
+        <div class="ab" style="inset:78.82% .27% 2.35% .27%"><img class="ab" src="a/c_v5.svg" alt="" style="top:-1.56%;left:-.18%;width:100.36%;height:103.12%"></div>
+        <div class="ab" style="inset:85.29% 92.78% 8.82% 3.65%"><img class="fill" src="a/c_v6.svg" alt=""></div>
+        <p style="inset:84.12% 56.19% 7.88% 10.78%;font-size:12.941px;color:#c9cbd4">Subscription renewal</p>
+        <p style="inset:84.71% 3.8% 8.29% 79.84%;color:#3ddc84;text-align:right">APPROVED</p>
+      </div></div>
+      <p class="cd"><b>Real-time machine-learning defens</b>e that blocks threats, not customers.</p>
+    </div>
+    <div class="card" id="p-cb"><p class="ct">Chargeback disputes</p>
+      <div class="viz"><div class="art cbx">
+        <p class="cbx-id">DISPUTE · CB-2048</p><p class="cbx-amt">$480.00</p>
+        <i class="cbx-rule"></i>
+        <i class="cbx-track"></i><i class="cbx-fill"></i>
+        <i class="cbx-n" style="--x:0;--s:0"></i><i class="cbx-n" style="--x:103px;--s:1"></i><i class="cbx-n" style="--x:206px;--s:2"></i><i class="cbx-n cbx-win" style="--x:300px;--s:3"><svg viewBox="0 0 12 12" width="12" height="12" fill="none"><path d="M2 6.2l2.6 2.6L10 3.4" stroke="#040406" stroke-width="1.6"/></svg></i>
+        <p class="cbx-l" style="left:0">Opened</p><p class="cbx-l" style="left:103px">Evidence</p><p class="cbx-l" style="left:206px">Represented</p><p class="cbx-l cbx-lw" style="right:0">Won</p>
+        <div class="cbx-box"><span>recovered</span><b>$480.00</b></div>
+      </div></div>
+      <p class="cd"><b>Automated evidence and representment</b> to recover more revenue.</p>
+    </div>
+    <div class="card" id="p-mon"><p class="ct">Real-time monitoring</p>
+      <div class="viz"><div class="art">
+        <div class="ab" style="inset:11.76% .09% 5.88% .09%"><img class="ab" src="a/c_g8.svg" alt="" style="top:0;left:0;width:100%;height:100.36%"></div>
+        <div class="ab" style="inset:28.24% .09% 38.82% .09%"><img class="ab" src="a/c_v14.svg" alt="" style="top:-2.04%;left:-.22%;width:100.44%;height:104.13%"></div>
+        <div class="ab" style="inset:42.94% -1.34% 52.35% 98.48%"><img class="fill" src="a/c_v15.svg" alt=""></div>
+        <div class="ab" style="inset:2.94% 96.7% 93.53% 1.16%"><img class="fill" src="a/c_v16.svg" alt=""></div>
+        <p style="inset:.59% 87.54% 92.41% 5.79%;color:#9194a1">LIVE</p>
+        <p style="inset:.59% .18% 92.41% 92.25%;color:#60606c;text-align:right">req/s</p>
+      </div></div>
+      <p class="cd"><b>Live dashboards and alerts </b>across your entire payment flow.</p>
+    </div>
+  </div>
+  <div class="col" style="width:100%">
+    <div class="sbar"><p>SOLUTIONS</p><p>05</p></div>
+    <div class="cells">
+      <div class="cell"><p>Card acquiring</p><p>Global card processing.</p></div>
+      <div class="cell"><p>Payouts</p><p>Instant global disbursement.</p></div>
+      <div class="cell"><p>Multi banking</p><p>One view of every account.</p></div>
+      <div class="cell"><p>Open banking</p><p>Account-to-account payments.</p></div>
+      <div class="cell"><p>Alternative methods</p><p>Wallets &amp; local rails.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4–5 · Why Solid Payments -->
+<section id="why" class="sec">
+  <div class="badge" style="--a:#f9370099;--c:#f93700cc">WHY SOLID PAYMENTS</div>
+  <div class="whead">
+    <h2 class="h2 w797">Mastering Global Payments.<br>Without Compromise.</h2>
+    <p class="lead w504">Welcome to Solid Payments, the next-generation global<br> payment gateway built to outpace standard orchestrators.</p>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-go="f1" role="tab">Gateway performance</button>
+    <button class="tab" data-go="f2" role="tab">Multi-acquiring</button>
+    <button class="tab" data-go="f3" role="tab">Dynamic routing</button>
+  </div>
+  <div class="feats">
+    <div class="feat" id="f1">
+      <div class="ftext">
+        <div class="ftitle"><p>Gateway performance</p><p style="color:var(--g60)">Without compromise</p></div>
+        <p class="fp">While other platforms rely on single-acquirer bottlenecks or generic frameworks, we combine 15 years of industry mastery with a robust multi-acquiring architecture to guarantee unmatched system stability, maximum uptime, and industry-leading approval rates.</p>
+        <a href="#integration" class="btn pri">Learn more</a>
+      </div>
+      <div class="fvis">
+        <div class="tex"><img class="cover" src="a/tex_light.png" alt=""></div>
+        <div class="blk" style="background:var(--blue);right:0;top:-1px;width:122.4px;height:129.8px"></div>
+        <div class="blk" style="background:var(--blue);left:-1px;top:305.8px;width:34px;height:59px"></div>
+        <div class="blk" style="background:var(--blue);left:calc(50% - 27.2px);top:518.2px;width:68px;height:70.8px"></div>
+        <div class="mock" style="top:139px">
+          <div class="crumbs"><p>Solid</p><p>/</p><p>Gateway</p><p>/</p><p>Performance</p></div>
+          <div class="mbody">
+            <p class="mt">Gateway performance</p>
+            <p class="ms" style="margin-bottom:20px">Multi-acquiring · all regions</p>
+            <div class="metric"><p>System stability</p><div class="bar"><i style="width:69.3%"></i></div><div class="stat"><img src="a/status.svg" alt=""></div></div>
+            <div class="metric"><p>Uptime</p><div class="bar"><i style="width:71.4%"></i></div><div class="stat"><img src="a/status.svg" alt=""></div></div>
+            <div class="metric"><p>Approval rates</p><div class="bar"><i style="width:63.4%"></i></div><div class="stat"><img src="a/status.svg" alt=""></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hatch"><img class="ab" src="a/hatch.svg" alt="" style="left:-1px;top:0;width:1360px;height:64px"></div>
+    <div class="feat" id="f2">
+      <div class="ftext t">
+        <div class="ftitle"><p>True Multi-Acquiring</p><p style="color:var(--g60)">Say goodbye to single points of failure</p></div>
+        <p class="fp">Say goodbye to single points of failure and unpredictable transaction declines. We handle the entire onboarding process for you, connecting your business directly with global acquiring banks to secure your own direct merchant accounts.</p>
+      </div>
+      <div class="fvis">
+        <div class="tex"><img class="cover" src="a/tex_blue.png" alt=""></div>
+        <div class="mock" style="top:109px">
+          <div class="crumbs"><p>Solid</p><p>/</p><p>Onboarding</p><p>/</p><p>Acquiring banks</p></div>
+          <div class="mbody">
+            <p class="mt">Direct merchant accounts</p>
+            <p class="ms">Connecting your business directly with global acquiring banks.</p>
+            <p class="ml">Acquirers</p>
+            <div class="col">
+              <div class="prow"><div class="pic">A</div><div class="ptx"><p>Acquirer A</p><p>Direct merchant account</p></div><span class="pill g">Connected</span></div>
+              <div class="prow"><div class="pic">B</div><div class="ptx"><p>Acquirer B</p><p>Direct merchant account</p></div><span class="pill g">Connected</span></div>
+              <div class="prow"><div class="pic">C</div><div class="ptx"><p>Acquirer C</p><p>Onboarding</p></div><button type="button" class="cbtn">Connect</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hatch"><img class="ab" src="a/hatch.svg" alt="" style="left:-1px;top:0;width:1360px;height:64px"></div>
+    <div class="feat" id="f3">
+      <div class="ftext t">
+        <div class="ftitle"><p>Dynamic Routing</p><p style="color:var(--g60)">The optimal pathway, every time</p></div>
+        <p class="fp">Combined with our real-time fraud prevention engines and intelligent dynamic routing, every transaction is automatically sent through the optimal pathway to maximize authorization rates while protecting your bottom line from chargebacks and fraud.</p>
+        <a href="#integration" class="btn pri">Learn more</a>
+      </div>
+      <div class="fvis">
+        <div class="tex"><img class="cover" src="a/tex_gray.svg" alt=""></div>
+        <div class="blk" style="background:var(--brand);left:80.6px;top:-1px;width:81.6px;height:64.9px"></div>
+        <div class="blk" style="background:var(--brand);left:80.6px;top:63.9px;width:61.2px;height:35.4px"></div>
+        <div class="blk" style="background:var(--brand);right:39.8px;top:176px;width:47.6px;height:118px"></div>
+        <div class="blk" style="background:var(--brand);left:12.6px;bottom:-1px;width:54.4px;height:82.6px"></div>
+        <div class="mock" style="top:107px">
+          <div class="mbody">
+            <p style="font-size:11px;line-height:1;letter-spacing:-.5px;color:var(--g60);margin-bottom:12px">DYNAMIC ROUTING</p>
+            <p class="mt">Transaction routing</p>
+            <p class="ms">Every transaction is automatically sent through the optimal pathway.</p>
+            <p class="ml">Pathway</p>
+            <div class="col">
+              <div class="prow"><div class="pic">A</div><div class="ptx"><p>Acquirer A</p><p>Attempt 1</p></div><span class="pill r">Declined</span></div>
+              <div class="prow"><div class="pic">B</div><div class="ptx"><p>Acquirer B</p><p>Attempt 2</p></div><span class="pill r">Declined</span></div>
+              <div class="prow"><div class="pic">C</div><div class="ptx"><p>Acquirer C</p><p>Attempt 3</p></div><span class="pill g">Approved</span></div>
+            </div>
+            <div class="row" style="gap:8px;align-items:center;margin-top:16px"><i class="rdot" style="width:7px;height:7px;background:var(--brand)"></i><p class="rtxt" style="font-weight:500;font-size:11px;line-height:1;letter-spacing:-.5px;color:var(--brand)">REROUTING…</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Multi-currency -->
+<section class="sec" id="currencies">
+  <div class="badge" id="mcbadge">MULTI-CURRENCY</div>
+  <div class="mchead">
+    <h2 class="h2" id="mch2">Cut FX Costs with<br><span style="color:var(--g60)">Multi-Currency Settlements</span></h2>
+    <div class="seg" role="tablist" aria-label="Capabilities"><button type="button" role="tab" aria-selected="true" aria-controls="mcp0" class="on">MULTI-CURRENCY<i></i></button><button type="button" role="tab" aria-selected="false" aria-controls="mcp1">HIGH-VOLUME<i></i></button><button type="button" role="tab" aria-selected="false" aria-controls="mcp2">GLOBAL REACH<i></i></button><button type="button" role="tab" aria-selected="false" aria-controls="mcp3">FRAUD PREVENTION<i></i></button></div>
+  </div>
+  <div style="width:100%;height:1px;background:var(--g20)"></div>
+  <div class="mcbody">
+    <div class="mccopy">
+      <div class="mcp on" id="mcp0" role="tabpanel">
+        <div class="col" style="gap:28px"><p class="wrap">Stop bleeding profit margins on unnecessary conversion fees. Solid Payments goes beyond simple multi-currency acceptance by executing direct settlements in 15 core currencies. Keep more of your hard-earned revenue by bypassing costly intermediary exchange rates and streamlining your global cash flow.</p><a href="#cta" class="btn pri">Learn more</a></div>
+        <div class="row mono chips"><span>$</span><span>€</span><span>£</span><span>¥</span></div>
+      </div>
+      <div class="mcp" id="mcp1" role="tabpanel" aria-hidden="true">
+        <div class="col" style="gap:28px"><p class="wrap">In complex verticals like iGaming, SaaS, and high-growth e-commerce, conventional processors fail. Solid Payments was specifically architected to handle the toughest regulatory and technical landscapes. Backed by 15 years of frontline industry experience, our infrastructure delivers the deep compliance, risk management, and stability that standard payment providers simply cannot match.</p><a href="#cta" class="btn pri">Learn more</a></div>
+        <div class="row chips"><span>iGaming</span><span>SaaS</span><span>E-commerce</span></div>
+      </div>
+      <div class="mcp" id="mcp2" role="tabpanel" aria-hidden="true">
+        <div class="col" style="gap:28px"><p class="wrap">Scale effortlessly into new international markets across Europe, Asia, and Latin America. We combine robust global card acquiring with support for nearly 200 transaction currencies, alternative payment methods (APMs), digital wallets, and one-tap checkout options like Apple Pay and Google Pay, ensuring your customers always experience a seamless checkout flow tailored to their region.</p><a href="#cta" class="btn pri">Learn more</a></div>
+        <div class="row chips"><span>APMs</span><span>Wallets</span><span>Apple Pay</span><span>Google Pay</span></div>
+      </div>
+      <div class="mcp" id="mcp3" role="tabpanel" aria-hidden="true">
+        <div class="col" style="gap:28px"><p class="wrap">Solid Payments is redefining industry standards. With 15 years of proven industry expertise, we combine real-time, AI-powered fraud prevention, multi-acquiring redundancy, and PCI-DSS Level 1 compliance into a single proprietary architecture. We safeguard your revenue from fraud while maximizing your legitimate approval rates.</p><a href="#cta" class="btn pri">Learn more</a></div>
+        <div class="row chips"><span>AI screening</span><span>PCI-DSS L1</span><span>Multi-acquiring</span></div>
+      </div>
+    </div>
+    <div class="mcstage" aria-live="polite">
+      <div class="slide g0" data-i="0"><div class="win"><div class="wbar"><img src="a/winbar.svg" alt="" width="28" height="6"><div class="wcr"><p>Solid</p><p>/</p><p>Multi-currency</p></div></div><div class="wbody">
+          <p class="wt">Direct settlement</p>
+          <div class="dbox"><div class="thumb" style="width:190px;max-width:45%"><div class="row" style="gap:6px"><span class="cur">$</span><span class="cur" style="background:var(--brand);border-color:var(--brand);color:var(--bg)">€</span><span class="cur">£</span><span class="cur">¥</span></div></div>
+            <div class="meta"><div><small>Core settlement currencies</small><span>15</span></div><div><small>Intermediary FX</small><span><i class="sq" style="width:6px;height:6px"></i>Bypassed</span></div></div></div>
+          <p class="wt2">Settlement currencies</p>
+          <div class="lst"><div class="li"><p>USD</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>Direct</span></div><div class="li"><p>EUR</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>Direct</span></div><div class="li"><p>GBP</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>Direct</span></div><div class="li"><p>JPY</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>Direct</span></div></div></div></div></div>
+      <div class="slide g1" data-i="1"><div class="win"><div class="wbar"><img src="a/winbar.svg" alt="" width="28" height="6"><div class="wcr"><p>Solid</p><p>/</p><p>Demanding verticals</p></div></div><div class="wbody">
+          <p class="wt">Demanding verticals</p>
+          <div class="dbox"><div class="thumb" style="width:134px"><p style="font-size:40px;line-height:1;letter-spacing:-1px;color:var(--brand)">15</p></div>
+            <div class="meta"><div><small>Frontline experience</small><span>15 years</span></div><div><small>Infrastructure</small><span><i class="sq" style="width:6px;height:6px"></i>High-volume ready</span></div></div></div>
+          <p class="wt2">Verticals</p>
+          <div class="lst"><div class="li"><p>iGaming</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>Supported</span></div><div class="li"><p>SaaS</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>Supported</span></div><div class="li"><p>E-commerce</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>Supported</span></div></div></div></div></div>
+      <div class="slide g2" data-i="2"><div class="win"><div class="wbar"><img src="a/winbar.svg" alt="" width="28" height="6"><div class="wcr"><p>Solid</p><p>/</p><p>Global reach</p></div></div><div class="wbody">
+          <p class="wt">One checkout, every region</p>
+          <div class="regs"><span>Europe</span><span>GCC</span><span>Asia</span><span>Africa</span><span>Latin America</span><span>Australia</span></div>
+          <p class="wt2">Payment methods</p>
+          <div class="lst"><div class="li"><p>APMs</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>Enabled</span></div><div class="li"><p>Digital wallets</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>Enabled</span></div><div class="li"><p>Apple Pay</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>One-tap</span></div><div class="li"><p>Google Pay</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>One-tap</span></div></div></div></div></div>
+      <div class="slide g3" data-i="3"><div class="win"><div class="wbar"><img src="a/winbar.svg" alt="" width="28" height="6"><div class="wcr"><p>Solid</p><p>/</p><p>Fraud prevention</p></div></div><div class="wbody">
+          <p class="wt">AI-powered screening</p>
+          <div class="dbox"><div class="thumb" style="width:134px"><p class="mono" style="font-size:13px;letter-spacing:.8px;color:var(--brand)">PCI-DSS L1</p></div>
+            <div class="meta"><div><small>Screening</small><span><i class="sq" style="width:6px;height:6px"></i>Real-time</span></div><div><small>Acquiring</small><span>Multi-acquirer redundancy</span></div></div></div>
+          <p class="wt2">Live decisions</p>
+          <div class="lst scr"><div class="li ok"><p>Returning buyer</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>Approved</span></div><div class="li ok"><p>New customer</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>Approved</span></div><div class="li bad"><p>Card testing pattern</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>Blocked</span></div><div class="li ok"><p>Subscription renewal</p><span class="tag"><i class="sq" style="width:5px;height:5px"></i>Approved</span></div></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Integration -->
+<section id="integration" class="sec bt">
+  <div class="badge">INTEGRATION</div>
+  <div class="head">
+    <h2 class="h2 w797">Flexible Integration<br>for Developers</h2>
+    <div class="col" style="gap:28px">
+      <p class="lead w504" style="letter-spacing:-.5px">Get to market faster with developer-friendly integration options tailored to your tech stack. Choose between our lightweight, high-performance Server-to-Server API or our secure, customizable Hosted Payment Pages (HPP). Backed by PCI-DSS Level 1 security and 24/7 dedicated support, Solid Payments is the definitive growth engine for your business.</p>
+      <div class="row" style="gap:8px"><a href="#steps" class="btn pri">Learn more</a><a href="#integration" class="btn out">Our API</a></div>
+    </div>
+  </div>
+  <div class="ibody">
+    <div class="opts">
+      <div class="opt on" tabindex="0"><p>01</p><div><p>Server-to-Server API</p><p>Full control</p></div></div>
+      <div class="opt" tabindex="0"><p>02</p><div><p>Hosted Payment Page</p><p>Secure &amp; customizable</p></div></div>
+      <div class="opt" tabindex="0"><p>03</p><div><p>Mobile SDK</p><p>iOS · Android</p></div></div>
+      <div class="opt" tabindex="0"><p>04</p><div><p>Widget</p><p>Embedded checkout</p></div></div>
+      <div class="opt" tabindex="0"><p>05</p><div><p>3DS v2</p><p>Strong authentication</p></div></div>
+      <div class="opt" tabindex="0"><p>06</p><div><p>OCT</p><p>Original credit transfer</p></div></div>
+      <div class="opt" tabindex="0"><p>07</p><div><p>Payouts</p><p>Global disbursements</p></div></div>
+    </div>
+    <div class="ivis">
+      <img class="cover" src="a/tex_light.png" alt="">
+      <div class="browser">
+        <div class="row" style="align-items:center;gap:6px;padding:14px 20px;border-bottom:1px solid var(--g20)">
+          <img src="a/ell.svg" alt="" width="8" height="8"><img src="a/ell.svg" alt="" width="8" height="8"><img src="a/ell.svg" alt="" width="8" height="8">
+          <p style="font-size:13px;line-height:1.375;letter-spacing:-.2px;color:var(--g60);white-space:nowrap">Your website</p>
+          <div style="flex:1;height:100px"></div>
+          <div class="row" style="gap:6px;align-items:center"><img src="a/ell_green.svg" alt="" width="6" height="6"><p style="font-size:13px;line-height:1.375;letter-spacing:-.2px;color:var(--green)">Connected</p></div>
+        </div>
+        <div class="col" style="padding:24px;gap:12px;line-height:1.375;letter-spacing:-.2px">
+          <p style="font-size:16px">Checkout</p>
+          <p style="font-size:12px;color:var(--g60)">Order total</p>
+          <p style="font-size:26px;line-height:1.125;letter-spacing:-.5px">€2,291.50</p>
+          <div style="border:1px solid var(--g20);padding:10px 12px;font-size:13px;color:var(--g70)">**** **** ****</div>
+          <div style="background:var(--brand);padding:12px 0;text-align:center;font-weight:500;font-size:14px;color:var(--bg)">Pay</div>
+          <div class="row" style="gap:6px;font-size:11px;color:var(--g70)"><span style="border:1px solid var(--g20);padding:4px 8px">PCI-DSS L1</span><span style="border:1px solid var(--g20);padding:4px 8px">3DS v2</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Real-time monitoring -->
+<section class="sec bt" id="monitoring">
+  <div class="badge">REAL-TIME MONITORING</div>
+  <div class="head">
+    <h2 class="h2 w797">See every payment<br>as it happens</h2>
+    <div class="col" style="gap:28px">
+      <p class="lead w504" style="letter-spacing:-.5px">A live command center over your multi-acquiring infrastructure – throughput, approval ratios and fraud defenses in one view, updating as they move.</p>
+      <a href="#cta" class="btn pri">Learn more</a>
+    </div>
+  </div>
+  <div class="monitor">
+    <div class="mhead">
+      <div class="row" style="gap:16px;align-items:center">
+        <p style="font-size:13px;line-height:1.375;letter-spacing:.5px;color:var(--g60);white-space:nowrap">LIVE MONITOR</p>
+        <div class="row" style="gap:6px;align-items:center;background:var(--s3);padding:4px 8px"><img src="a/ell_green.svg" alt="" width="6" height="6"><p style="font-weight:500;font-size:11px;line-height:1.375;letter-spacing:.5px;color:var(--green)">LIVE</p></div>
+      </div>
+      <p style="background:var(--brand);padding:6px 10px;font-weight:500;font-size:12px;line-height:1.375;letter-spacing:-.2px;color:var(--bg);white-space:nowrap">Anomaly flagged</p>
+    </div>
+    <div class="mbody2">
+      <div class="kpis">
+        <div class="kpi"><p>INBOUND</p><div><b>12,480</b><span>req / min</span></div></div>
+        <div class="kpi"><p>SETTLED</p><div><b>11,962</b><span>transactions</span></div></div>
+      </div>
+      <div class="chartwrap" style="flex:1;display:flex">
+        <div class="chart" id="chart">
+          <div class="gl" style="top:96px"></div><div class="gl" style="top:192px"></div><div class="gl" style="top:288px"></div><div class="gl" style="top:384px"></div>
+          <div class="ab" style="left:28px;top:138px;width:964px;height:252px"><img class="ab" src="a/inbound.svg" alt="" style="top:-.45%;left:0;width:100%;height:101.48%"></div>
+          <div class="ab" style="left:28px;top:220px;width:964px;height:245px"><img class="ab" src="a/settled.svg" alt="" style="top:-.41%;left:0;width:100%;height:101.46%"></div>
+          <div class="ab mk" style="left:672.7px;top:384px;width:12px;height:12px;background:var(--brand)"></div>
+          <div class="ab row" style="left:28px;top:24px;gap:20px;font-size:12px;line-height:1.375;letter-spacing:-.2px;color:var(--g60)">
+            <div class="row" style="gap:8px;align-items:center"><i style="width:10px;height:2px;background:#fff"></i><p>Inbound</p></div>
+            <div class="row" style="gap:8px;align-items:center"><i style="width:10px;height:2px;background:var(--g40)"></i><p>Settled</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Steps -->
+<section class="sec bt" id="steps">
+  <div class="badge" style="--c:#3de8f0cc">LIVE IN DAYS, NOT MONTHS</div>
+  <div class="head">
+    <h2 class="row h2" style="align-items:center;flex-wrap:wrap;white-space:pre"><span>Get</span><span style="background:var(--brand);padding:0 8px 2px">solid</span><span> in three steps</span></h2>
+    <a href="#cta" class="btn pri">Get in touch</a>
+  </div>
+  <div class="grid3">
+    <div class="step">
+      <div class="row" style="justify-content:space-between;align-items:center"><p class="num">01</p><div class="prog"><i class="o"></i><i></i><i></i></div></div>
+      <h3>Onboarding</h3>
+      <p class="wrap" style="width:380px">Onboard your business easily.</p>
+    </div>
+    <div class="step">
+      <div class="row" style="justify-content:space-between;align-items:center"><p class="num">02</p><div class="prog"><i class="o"></i><i class="o"></i><i></i></div></div>
+      <h3>Integrate</h3>
+      <p class="wrap" style="width:308px">Connect with developer-friendly APIs, SDKs, and plugins.</p>
+    </div>
+    <div class="step">
+      <div class="row" style="justify-content:space-between;align-items:center"><p class="num" style="color:var(--brand)">03</p><div class="prog"><i class="o"></i><i class="o"></i><i class="o"></i></div></div>
+      <h3>Go live</h3>
+      <p class="wrap" style="width:380px">Start processing secure payments worldwide.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Blog -->
+<section id="blog" class="sec bt blog">
+  <div class="badge">BLOG</div>
+  <div class="head" style="padding-bottom:64px">
+    <h2 class="h2 w797">Latest from<br>SolidPayments</h2>
+    <a href="#blog" class="btn out">View all →</a>
+  </div>
+  <div class="grid3">
+    <article class="post">
+      <div class="pcov" style="background:var(--s1)">
+        <div class="row" style="gap:8px;font-weight:500;font-size:16px;line-height:1.375;letter-spacing:-.2px">
+          <span style="background:var(--brand);color:var(--bg);padding:14px 16px">EUR</span><span style="border:1px solid var(--g20);padding:14px 16px">USD</span><span style="border:1px solid var(--g20);padding:14px 16px">GBP</span><span style="border:1px solid var(--g20);padding:14px 16px">JPY</span>
+        </div>
+      </div>
+      <div class="pbody"><p>Blog  ·  18 Nov 2026</p><p>Scaling Across Borders: Why Your Business Needs a Truly Efficient Global Payment Service Provider</p><p>Expanding your business into international markets is one of the most exciting milestones for any enterprise. Whether you are scaling an e-commerce brand across European…</p><a href="#">Read article</a></div>
+    </article>
+    <article class="post">
+      <div class="pcov">
+        <img class="cover" src="a/tex_light.png" alt="">
+        <div class="col" style="position:relative;width:220px;background:var(--s1);border:1px solid var(--g20);padding:16px;gap:10px;line-height:1.375;letter-spacing:-.2px">
+          <p style="font-size:14px">Checkout</p>
+          <div class="row" style="gap:4px;font-size:12px;text-align:center">
+            <span style="flex:1;background:var(--s3);border:1px solid var(--g20);padding:6px 0">Card</span><span style="flex:1;border:1px solid var(--g20);padding:6px 0;color:var(--g60)">Wallet</span><span style="flex:1;border:1px solid var(--g20);padding:6px 0;color:var(--g60)">APM</span>
+          </div>
+          <div style="background:var(--brand);padding:10px 0;text-align:center;font-weight:500;font-size:13px;color:var(--bg)">Pay now</div>
+          <p style="font-size:12px;color:var(--green)">● Approved</p>
+        </div>
+      </div>
+      <div class="pbody"><p>Blog  ·  18 Nov 2026</p><p>Ecommerce Payment Gateway? Get to Know the Solid Payments Solutions</p><p>In the fast-paced world of digital commerce, selecting the right ecommerce payment gateway is no longer just a backend operational checkbox, it is a core strategic…</p><a href="#">Read article</a></div>
+    </article>
+    <article class="post">
+      <div class="pcov" style="background:var(--s1)">
+        <div class="col" style="width:300px;max-width:calc(100% - 32px);gap:6px;font-size:13px;line-height:1.375;letter-spacing:-.2px">
+          <div class="row" style="align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--g20)"><span style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:var(--s2);font-weight:500;font-size:12px">A</span><p style="flex:1">Acquirer A</p><p style="font-size:12px;color:var(--red)">declined</p></div>
+          <div class="row" style="align-items:center;gap:12px;padding:10px 12px;background:var(--s3);border:1px solid var(--g20)"><span style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:var(--brand);color:var(--bg);font-weight:500;font-size:12px">B</span><p style="flex:1">Acquirer B</p><p style="font-size:12px;color:var(--green)">authorized</p></div>
+          <div class="row" style="align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--g20)"><span style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:var(--s2);font-weight:500;font-size:12px">C</span><p style="flex:1">Acquirer C</p><p style="font-size:12px;color:var(--g60)">standby</p></div>
+        </div>
+      </div>
+      <div class="pbody"><p>Blog  ·  26 Oct 2026</p><p>If You’re Thinking: “Specialized Merchant Account”, Familiarize yourself with “Solid Payments” Today</p><p>First things first: Prior to our current discussion regarding merchant accounts for demanding verticals, we’d like you to note that what you’re about to read…</p><a href="#">Read article</a></div>
+    </article>
+  </div>
+</section>
+
+<!-- 11 · CTA -->
+<section id="cta" class="cta">
+  <div class="ctabox">
+    <img class="cover" src="a/tex_light.png" alt="">
+    <div class="col ctapanel">
+      <p class="wrap">Partner with SolidPayments for smarter, simpler, stress-free payments built around your business.</p>
+      <a href="#steps" class="btn pri">Get started</a>
+    </div>
+    <div class="acc l" style="left:80px;top:0;background:var(--brand)"></div>
+    <div class="acc r" style="right:120px;bottom:-67px;background:var(--blue)"></div>
+  </div>
+</section>
+
+<!-- 12 · Footer -->
+<footer id="footer">
+  <canvas id="laser" aria-hidden="true"></canvas><div class="fglow" aria-hidden="true"></div>
+  <div class="ftop">
+    <div class="col fbrand">
+      <a href="#top" class="logo" aria-label="SolidPayments — to top"><b>Solid</b><i>Payments</i></a>
+      <p class="wrap">A smart, secure payment orchestration platform, intelligent routing, multi-currency accounts, and real-time control that powers global business growth.</p>
+    </div>
+    <div class="fcols">
+      <div class="fcol"><p>Products</p><a href="#p-opt">Payment optimization</a><a href="#p-fx">Multi-currencies</a><a href="#p-risk">Risk management</a><a href="#p-fraud">Fraud prevention</a><a href="#p-cb">Chargeback disputes</a><a href="#p-mon">Real-time monitoring</a></div>
+      <div class="fcol"><p>Solutions</p><a href="#f2">Card acquiring</a><a href="#integration">Payouts</a><a href="#f2">Multi banking</a><a href="#integration">Open banking</a><a href="#f1">Gateway Tech</a><a href="#f3">Alternative payment methods</a></div>
+      <div class="fcol"><p>About Us</p><a href="#steps">Who we are</a><a href="#blog">Events</a><a href="#blog">Newsroom</a><a href="#blog">Blog</a></div>
+      <div class="fcol"><p>Company</p><a href="#cta">Become a Partner</a><a href="#partners">Our partners</a><a href="#cta">Careers</a><a href="#cta">Contact us</a></div>
+    </div>
+  </div>
+  <p class="word">SolidPayments</p>
+  <div class="fbot">
+    <p style="color:var(--g60)">© 2026 SolidPayments. All rights reserved.</p>
+    <div class="row flinks"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookies</a><a href="#">Accessibility</a><a href="#">Cookie settings</a></div>
+  </div>
+</footer>
+
+<script src="a/lenis.min.js"></script>
+<script>
+{
+  const chart = document.getElementById('chart');
+  const nav = document.getElementById('nav');
+  const burger = document.getElementById('burger');
+  // 1100–1439px: scale the exact 1440px layout; below 1100px the responsive CSS takes over
+  const fit = () => {
+    const w = innerWidth;
+    document.body.style.zoom = (w >= 1100 && w < 1440) ? w / 1440 : '';
+    chart.style.zoom = w < 1100 ? Math.min(1, chart.parentElement.clientWidth / 1018) : '';
+    if (w >= 1100) setMenu(false);
+  };
+  const setMenu = open => {
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', () => {
+    setMenu(false);
+    const dd = a.closest('.dd'); if (dd) { a.blur(); dd.classList.add('shut'); }
+  }));
+  document.querySelectorAll('.dd').forEach(d => d.addEventListener('mouseleave', () => d.classList.remove('shut')));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && document.activeElement.closest('.dd')) document.activeElement.blur(); });
+
+  // sticky header: pins after the hero top, hides on scroll down, returns on scroll up
+  let lastY = scrollY;
+  const onScroll = () => {
+    const y = scrollY;
+    nav.classList.toggle('stuck', y > 60);
+    nav.classList.toggle('hid', y > 400 && y > lastY && !nav.classList.contains('open'));
+    lastY = y;
+    spy();
+  };
+  // scroll spy: highlight the menu item of the section in view
+  const spyLinks = [...document.querySelectorAll('[data-spy]')];
+  const spyTargets = spyLinks.map(a => document.getElementById(a.dataset.spy));
+  const spy = () => {
+    // the section whose top has passed just under the header (document order)
+    let cur = null, best = -Infinity;
+    spyTargets.forEach((t, i) => { const top = t.getBoundingClientRect().top; if (top <= 90 && top > best) { best = top; cur = i; } });
+    spyLinks.forEach((a, i) => { a.classList.toggle('on', i === cur); if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  // Linear smooth scroll (Lenis, lerp-based inertia); off for reduced motion
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lenis = (!calm && window.Lenis) ? new Lenis({lerp: 0.08, wheelMultiplier: 1, smoothWheel: true, autoRaf: true}) : null;
+  window.lenis = lenis;
+  const goTo = (el, hash) => {
+    if (window.revealNow) window.revealNow(el);
+    // Lenis honours CSS scroll-margin-top, so no extra offset here
+    const offset = -(parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+    if (lenis) lenis.scrollTo(el, {duration: 1.2, easing: t => 1 - Math.pow(1 - t, 3)});
+    else scrollTo({top: el.getBoundingClientRect().top + scrollY + offset, behavior: calm ? 'auto' : 'smooth'});
+    if (hash) history.pushState(null, '', hash);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const h = a.getAttribute('href');
+    if (h.length < 2) return;
+    const el = document.getElementById(h.slice(1));
+    if (!el) return;
+    e.preventDefault();
+    goTo(el, h);
+  });
+  window.goTo = goTo;
+
+
+  // ---- capabilities carousel (Unkey-style): next card grows into place ----
+  (() => {
+    const sec = document.getElementById('currencies'); if (!sec) return;
+    const tabs = [...sec.querySelectorAll('.seg button')], panels = [...sec.querySelectorAll('.mcp')],
+      slides = [...sec.querySelectorAll('.slide')], h2 = document.getElementById('mch2'), badge = document.getElementById('mcbadge'),
+      stage = sec.querySelector('.mcstage'), n = slides.length, DUR = 6000,
+      motion = document.documentElement.classList.contains('mo');
+    const heads = [
+      ['MULTI-CURRENCY', 'Cut FX Costs with', 'Multi-Currency Settlements'],
+      ['HIGH-VOLUME &amp; CROSS-BORDER', 'Engineered for', 'High-Volume Scale'],
+      ['GLOBAL REACH', 'Global Reach, Local Presence,', 'Zero Friction'],
+      ['FRAUD PREVENTION', 'Block Threats', 'Not Customers'],
+    ];
+    slides.forEach(sl => sl.querySelectorAll('.lst .li, .regs span').forEach((el, i) => el.style.setProperty('--k', i)));
+    sec.style.setProperty('--dur', DUR + 'ms');
+    let cur = 0, timer = 0, visible = false, hold = false;
+    const place = () => slides.forEach((sl, i) => {
+      const k = (i - cur + n) % n;
+      sl.classList.toggle('is-main', k === 0); sl.classList.toggle('is-next', k === 1);
+      sl.setAttribute('aria-hidden', k === 0 ? 'false' : 'true');
+    });
+    const swapHead = i => {
+      const [b, l1, l2] = heads[i];
+      const set = () => { badge.innerHTML = b; h2.innerHTML = `<span class="ln">${l1}</span><span class="ln" style="color:var(--g60)">${l2}</span>`; };
+      if (!motion) return set();
+      h2.classList.add('sw'); badge.classList.add('sw');
+      setTimeout(() => { set(); h2.classList.remove('sw'); badge.classList.remove('sw'); }, 280);
+    };
+    const go = (i, user) => {
+      i = (i + n) % n; if (i === cur) return restart();
+      const prev = slides[cur];
+      prev.classList.add('out'); setTimeout(() => prev.classList.remove('out'), 1000);
+      cur = i; place(); swapHead(i);
+      tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); t.classList.remove('run'); });
+      panels.forEach((p, k) => { p.classList.toggle('on', k === i); p.toggleAttribute('aria-hidden', k !== i); });
+      if (user) tabs[i].scrollIntoView({block: 'nearest', inline: 'nearest'});
+      restart();
+    };
+    const restart = () => {
+      clearTimeout(timer); const t = tabs[cur]; t.classList.remove('run');
+      if (!motion || !visible) return;
+      t.offsetWidth; t.classList.add('run');
+      t.querySelector('i').onanimationend = () => go(cur + 1);
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => go(i, true)));
+    sec.querySelector('.seg').addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault(); go(cur + (e.key === 'ArrowRight' ? 1 : -1), true); tabs[cur].focus();
+    });
+    slides.forEach((sl, i) => sl.addEventListener('click', () => { if (sl.classList.contains('is-next')) go(i, true); }));
+    stage.addEventListener('pointerenter', () => sec.classList.add('hold'));
+    stage.addEventListener('pointerleave', () => sec.classList.remove('hold'));
+    // swipe / horizontal trackpad scroll
+    let x0 = null, wheelLock = 0;
+    stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+    stage.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), true); });
+    stage.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) < Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) return;
+      e.preventDefault(); const now = Date.now(); if (now < wheelLock) return;
+      wheelLock = now + 900; go(cur + (e.deltaX > 0 ? 1 : -1), true);
+    }, {passive: false});
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? restart() : tabs[cur].classList.remove('run'); },
+      {threshold: .35}).observe(stage);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) restart(); });
+    place();
+  })();
+  // ---- micro-animations: scroll reveal with stagger ----
+  if (document.documentElement.classList.contains('mo')) {
+    const mark = (el, kind, d) => {
+      if (!el || el.closest('[data-r]') || el.querySelector('[data-r]')) return;
+      el.dataset.r = kind || ''; if (d) el.style.setProperty('--d', d + 's');
+    };
+    document.querySelectorAll('.feat').forEach(f => { mark(f.querySelector('.ftext'), ''); mark(f.querySelector('.fvis'), 'scale', .12); });
+    document.querySelectorAll('.h2').forEach(h => {
+      const parts = h.innerHTML.split(/<br\s*\/?>/i);
+      if (parts.length > 1) h.innerHTML = parts.map(x => `<span class="ln">${x}</span>`).join('');
+      h.querySelectorAll('.ln').forEach((l, i) => mark(l, '', i * .12));
+    });
+    const groups = [
+      ['.cards', '.card'], ['.cells', '.cell'], ['.grid3', ':scope>*'],
+      ['.opts', '.opt'], ['.fcols', '.fcol'], ['.mock', '.metric'], ['.kpis, .chartside', '.kpi'],
+    ];
+    groups.forEach(([g, c]) => document.querySelectorAll(g).forEach(p =>
+      p.querySelectorAll(c).forEach((el, i) => mark(el, '', Math.min(i * .08, .6)))));
+    document.querySelectorAll('.kpi').forEach((el, i) => mark(el, '', i * .1));
+    document.querySelectorAll('.li').forEach(el => mark(el, 'fade', Math.min([...el.parentElement.children].indexOf(el) * .07, .5)));
+    ['.net>p', '.badge', '.phead>*', '.h2', '.lead', '.head>.col>*', '.head>a', '.mchead .seg', '.tabs', '.opts+*', '.chartwrap',
+     '.fbrand', '.fbot'].forEach(sel =>
+      document.querySelectorAll(sel).forEach((el, i) => mark(el, sel === '.ctapanel' ? 'scale' : sel === '.chartwrap' ? 'fade' : '', el.matches('.lead,.head>.col>*:not(:first-child)') ? .12 : 0)));
+    // footer wordmark: one span per letter
+    const word = document.querySelector('.word');
+    word.innerHTML = [...word.textContent].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('');
+    word.setAttribute('aria-label', word.textContent);
+    const chart = document.getElementById('chart');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      if (e.target.classList.contains('kpi')) countUp(e.target.querySelector('b'));
+    }), {rootMargin: '0px 0px -40px 0px', threshold: 0});
+    document.querySelectorAll('[data-r]').forEach(el => io.observe(el));
+    io.observe(word); io.observe(chart);
+    // KPI numbers count up once
+    const countUp = b => {
+      if (!b) return;
+      const end = parseInt(b.textContent.replace(/\D/g, ''), 10), t0 = performance.now(), dur = 1600;
+      const step = now => { const k = Math.min(1, (now - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        b.textContent = v.toLocaleString('en-US'); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    // a target reached by a menu link shows at once, so the scroll lands on its real position
+    window.revealNow = el => { if (el.matches('[data-r]:not(.in)')) { el.style.transition = 'none'; el.classList.add('in'); el.offsetHeight; el.style.transition = ''; } };
+  }
+
+  // links whose pages don't exist yet: don't jump to the top
+  document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  fit(); addEventListener('resize', fit);
+
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    (window.goTo ? window.goTo(document.getElementById(t.dataset.go)) : document.getElementById(t.dataset.go).scrollIntoView({block: 'start'}));
+  }));
+  document.querySelectorAll('.opt').forEach(o => {
+    const pick = () => document.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === o));
+    o.addEventListener('click', pick);
+    o.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  });
+}
+</script>
+<script>
+// ===== effects in the spirit of the reference: preloader, logo marquee, scroll-scrubbed reveals =====
+(() => {
+  const MO = document.documentElement.classList.contains('mo');
+  const cl = x => Math.min(1, Math.max(0, x)), oc = t => 1 - Math.pow(1 - t, 3);
+
+  // ---- preloader: line + percent follow time, wait at 90% for the page to load, then the curtain lifts
+  (() => {
+    const root = document.getElementById('ld'), bar = root.querySelector('.bar'), pc = root.querySelector('.pc');
+    const ready = () => document.documentElement.classList.add('ready');
+    if (!MO || sessionStorage.getItem('sp-loaded')) { root.classList.add('gone'); ready(); return; }
+    window.lenis && window.lenis.stop();
+    document.documentElement.style.overflow = 'hidden';
+    let loaded = document.readyState === 'complete'; addEventListener('load', () => loaded = true);
+    const MIN = 1.6, t0 = performance.now(); let p = 0, hold = 0, last = t0;
+    (function f(now) {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const k = Math.min(1, (now - t0) / 1000 / MIN), target = (1 - Math.pow(1 - k, 2.2)) * (loaded ? 1 : .9);
+      p += (target - p) * Math.min(1, dt * 9); if (loaded && k >= 1 && target - p < .004) p = 1;
+      bar.style.transform = `scaleX(${p.toFixed(4)})`; pc.textContent = Math.round(p * 100) + '%';
+      if (p < 1) { requestAnimationFrame(f); return; }
+      hold += dt; if (hold < .25) { requestAnimationFrame(f); return; }
+      root.classList.add('done');
+      setTimeout(() => {
+        root.classList.add('lift'); document.documentElement.style.overflow = '';
+        window.lenis && window.lenis.start();
+        sessionStorage.setItem('sp-loaded', '1');
+        setTimeout(ready, 260);
+        setTimeout(() => root.classList.add('gone'), 1300);
+      }, 420);
+    })(t0);
+  })();
+
+  // ---- networks: endless row, logos blur and fade towards the edges
+  (() => {
+    const strip = document.querySelector('.strip'); if (!strip) return;
+    const items = [...strip.children];
+    const lt = document.createElement('div'); lt.className = 'lt';
+    for (let n = 0; n < 3; n++) items.forEach(el => { const c = n ? el.cloneNode(true) : el; if (n) c.setAttribute('aria-hidden', 'true'); lt.appendChild(c); });
+    strip.textContent = ''; strip.appendChild(lt); strip.classList.add('mq');
+    const kids = [...lt.children], N = items.length;
+    let x = 0, last = performance.now(), vis = true, hover = 0;
+    new IntersectionObserver(e => vis = e[0].isIntersecting).observe(strip);
+    strip.addEventListener('mouseenter', () => hover = 1); strip.addEventListener('mouseleave', () => hover = 0);
+    let speed = 40;
+    (function f(now) {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      if (vis) {
+        speed += ((hover ? 12 : 40) - speed) * Math.min(1, dt * 4);   // slows down under the cursor
+        const setW = kids[N].offsetLeft - kids[0].offsetLeft;
+        if (MO) x -= speed * dt; if (-x >= setW) x += setW;
+        lt.style.transform = `translateX(${x.toFixed(2)}px)`;
+        const r0 = strip.getBoundingClientRect(), W = r0.width, cx = r0.left + W / 2;
+        for (const c of kids) {
+          const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - cx) / (W / 2), k = cl((d - .45) / .55), e = k * k * (3 - 2 * k);
+          c.style.opacity = (1 - e * .9).toFixed(3); c.style.filter = e > .01 ? `blur(${(e * 8).toFixed(1)}px)` : '';
+        }
+      }
+      requestAnimationFrame(f);
+    })(last);
+  })();
+
+  if (!MO) return;
+
+  // ---- scroll-scrubbed: smoothed progress per element (rises with the scroll, eases back when scrolling up)
+  const sm = new Map();
+  const prog = (el, from = .95, span = .45) => {
+    const H = innerHeight, y = el.getBoundingClientRect().top;
+    const raw = cl((H * from - y) / (H * span)), v = (sm.get(el) ?? raw) + (raw - (sm.get(el) ?? raw)) * .14;
+    sm.set(el, v); return v;
+  };
+  const fx = (el, k, dy = 24, bl = 12) => {
+    el.style.opacity = (.12 + .88 * k).toFixed(3);
+    el.style.filter = k < .995 ? `blur(${((1 - k) * bl).toFixed(1)}px)` : '';
+    el.style.translate = k < .995 ? `0 ${((1 - k) * dy).toFixed(1)}px` : '';
+  };
+  const vrule = document.querySelector('.plat .vrule');
+  const cta = document.querySelector('.ctapanel'), ctaBox = document.querySelector('.ctabox');
+  const texs = [...document.querySelectorAll('.feat .tex')];
+  const word = document.querySelector('.word');
+  if (vrule) vrule.style.transformOrigin = '50% 0';
+  (function f() {
+    if (vrule) vrule.style.transform = `scaleY(${oc(prog(vrule.parentElement, 1, .7)).toFixed(3)})`;
+    if (cta) { const k = oc(prog(ctaBox, .95, .6)); fx(cta, k, 40, 14); cta.style.scale = (.94 + .06 * k).toFixed(4); }
+    // textures drift slower than the page
+    texs.forEach(t => { const r = t.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) t.style.translate = `0 ${((r.top + r.height / 2 - innerHeight / 2) * -.08).toFixed(1)}px`; });
+    if (word) { const k = oc(prog(word, 1.05, .5)); word.style.letterSpacing = `${(-6 + (1 - k) * 18).toFixed(2)}px`; }
+    requestAnimationFrame(f);
+  })();
+
+
+  // ---- footer laser: a WebGL beam along the line above the copyright row, in the brand orange
+  (() => {
+    const cv = document.getElementById('laser'), ft = document.getElementById('footer'), fbot = ft.querySelector('.fbot');
+    const gl = cv.getContext('webgl2', {alpha: true, premultipliedAlpha: true, antialias: false}); if (!gl) return;
+    const C = {speed: .3, thickness: 4, core: .35, radius: 22, glow: 2, wave: 8, width: .95, flicker: .2, reveal: 420, heat: .95, sparkle: .25, color: [1, .42, .02]};
+    const VS = `#version 300 es
+layout(location=0) in vec2 a;out vec2 vUv;void main(){vUv=a*.5+.5;gl_Position=vec4(a,0.,1.);}`;
+    const FS = `#version 300 es
+precision highp float;in vec2 vUv;out vec4 o;uniform vec2 R;uniform float T,BY,WA,CX,HW,HC,CORE,RAD,GLOW,BR,RH,HEAT,SPK;uniform vec3 COL;
+float hash(vec2 v){return fract(sin(dot(v,vec2(89.44,19.36)))*22189.22);}
+float ih(vec2 v,vec2 r){float a=hash(floor(v*r)/r),b=hash(floor(v*r+vec2(1,0))/r),c=hash(floor(v*r+vec2(0,1))/r),d=hash(floor(v*r+vec2(1,1))/r);vec2 p=smoothstep(0.,1.,mod(v*r,1.));return (a*(1.-p.x)+b*p.x)*(1.-p.y)+(c*(1.-p.x)+d*p.x)*p.y;}
+float noise(vec2 v){float s=0.,k=2.;for(int i=1;i<7;i++){s+=ih(v+vec2(i),vec2(2.*k))/k;k*=2.;}return s;}
+vec3 perm(vec3 x){return mod(((x*34.)+1.)*x,289.);}
+float sn(vec2 v){const vec4 C=vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439);vec2 i=floor(v+dot(v,C.yy));vec2 x0=v-i+dot(i,C.xx);vec2 i1=(x0.x>x0.y)?vec2(1,0):vec2(0,1);vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod(i,289.);
+vec3 p=perm(perm(i.y+vec3(0,i1.y,1))+i.x+vec3(0,i1.x,1));vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);m=m*m;m=m*m;vec3 x=2.*fract(p*C.www)-1.;vec3 h=abs(x)-.5;vec3 ox=floor(x+.5);vec3 a0=x-ox;m*=1.79284291400159-.85373472095314*(a0*a0+h*h);
+vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;return 130.*dot(m,g);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*sn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+11.7;a*=.5;}return v*.5+.5;}
+float smoke(vec2 p,float t){vec2 r=vec2(t*.04,-t*.35);vec2 q=vec2(fbm(p+r),fbm(p+r*.85+vec2(5.2,1.3)));return fbm(p+.55*q+r);}
+void main(){vec2 uv=vUv;float t=T;float nx=(uv.x-CX)/HW;float env=pow(max(1.-nx*nx,0.),1.5);
+float bend=(noise(vec2(uv.x*2.5+t*.6,t*.4))-.5)*2.*WA;float dy=uv.y-(BY+bend);float pxd=abs(dy)*R.y;vec3 col=vec3(0);float al=0.;
+if(dy>=0.&&dy<RH&&env>0.){float k=dy/RH;float w=exp(-3.*k)*(1.-smoothstep(.55,1.,k));vec2 sp=uv*R/R.y;
+float s=smoothstep(.3,1.05,smoke(sp*vec2(2.4,3.4),t));float h=w*HEAT*env*(.4+.9*s);float f=fbm(sp*vec2(9.,13.)+vec2(0.,-t*1.4));h*=1.+SPK*(f-.5)*1.3;h=max(h,0.);
+vec3 e=COL*h*BR+vec3(h*h*.35);vec3 tn=(1.-exp(-e))*env;float ea=max(max(tn.r,tn.g),tn.b);col=tn;al=ea;}
+vec3 b=vec3(0);if(env>0.){float pd=pxd/max(env,.18);b+=10.*CORE*smoothstep(HC,HC*.3,pd)*mix(vec3(1),COL,.7);float g=pow(RAD/max(pd,.75),.9)*exp(-.55*pd/RAD);b+=GLOW*g*COL;b*=BR;}
+vec3 bt=(1.-exp(-b))*env;float ba=max(max(bt.r,bt.g),bt.b);if(ba>.003){col=bt+col*(1.-ba);al=ba+al*(1.-ba);}o=vec4(col,clamp(al,0.,1.));}`;
+    const sh = (t, src) => { const x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); return x; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const U = {}; ['R', 'T', 'BY', 'WA', 'CX', 'HW', 'HC', 'CORE', 'RAD', 'GLOW', 'BR', 'RH', 'HEAT', 'SPK', 'COL'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    let time = 0, act = 0, last = performance.now(), lastY = scrollY, vis = false, hv = 0, hvT = 0, mx = .5, cxs = .5;
+    new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) { last = performance.now(); requestAnimationFrame(f); } }).observe(cv);
+    addEventListener('scroll', () => { act = Math.min(1, act + Math.abs(scrollY - lastY) / 600); lastY = scrollY; }, {passive: true});
+    ft.addEventListener('pointermove', e => { const r = ft.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; hvT = Math.abs(e.clientY - fbot.getBoundingClientRect().top) < 160 ? 1 : 0; }, {passive: true});
+    ft.addEventListener('pointerleave', () => { mx = .5; hvT = 0; });
+    function f(now) {
+      if (!vis) return;
+      const dt = Math.min((now - last) / 1000, 1 / 30); last = now; time += dt * C.speed; act *= Math.exp(-dt * 2.4);
+      const d = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
+      if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+      gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      const fr = ft.getBoundingClientRect(), offset = (fr.bottom - fbot.getBoundingClientRect().top) * (H / fr.height);
+      const flick = 1 - C.flicker * (.5 + .5 * Math.sin(time * 9.1) * Math.sin(time * 3.7 + 1.3)), boost = 1 + act * 1.6;
+      hv += (hvT - hv) * Math.min(1, dt * (hvT > hv ? 3.2 : 1.8)); const hE = hv * hv * (3 - 2 * hv);
+      cxs += ((.5 + (mx - .5) * .5) - cxs) * Math.min(1, dt * 3);
+      gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.T, time); gl.uniform1f(U.BY, Math.min(offset / H, .98)); gl.uniform1f(U.WA, C.wave / H);
+      gl.uniform1f(U.CX, cxs); gl.uniform1f(U.HW, C.width * .5 * (.45 + .55 * hE)); gl.uniform1f(U.HC, C.thickness * d * .5); gl.uniform1f(U.CORE, C.core);
+      gl.uniform1f(U.RAD, C.radius * d); gl.uniform1f(U.GLOW, C.glow); gl.uniform1f(U.BR, flick * boost); gl.uniform1f(U.RH, C.reveal * (.3 + .9 * hE) / H);
+      gl.uniform1f(U.HEAT, C.heat * (.35 + .75 * hE) * (.6 + .4 * act)); gl.uniform1f(U.SPK, C.sparkle); gl.uniform3f(U.COL, ...C.color);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); requestAnimationFrame(f);
+    }
+  })();
+})();
+
+// ===== spade / speko inspired additions =====
+(() => {
+  if (!document.documentElement.classList.contains('mo')) return;
+  const cl = x => Math.min(1, Math.max(0, x));
+  // edge rulers: ticks drift with the page, the orange marker shows how far down you are
+  const rulers = [...document.querySelectorAll('.ruler')], marks = [...document.querySelectorAll('.rmk')];
+  // CTA sentence lights up word by word as it scrolls into place
+  const ctaText = document.querySelector('.ctapanel .wrap');
+  let words = [];
+  if (ctaText) { ctaText.innerHTML = ctaText.textContent.trim().split(/\s+/).map(w => `<span class="wd">${w}</span>`).join(' '); words = [...ctaText.querySelectorAll('.wd')]; }
+  let my = 0;
+  (function f() {
+    const max = document.documentElement.scrollHeight - innerHeight, k = max > 0 ? scrollY / max : 0;
+    my += (k - my) * .15;
+    const zoom = parseFloat(document.body.style.zoom) || 1;
+    marks.forEach(m => m.style.transform = `translateY(${((innerHeight / zoom - 10) * my).toFixed(1)}px)`);
+    rulers.forEach(r => r.style.backgroundPosition = `0 ${(-scrollY * .25 % 24).toFixed(1)}px`);
+    if (words.length) {
+      const r = ctaText.getBoundingClientRect(), p = cl((innerHeight * .85 - r.top) / (innerHeight * .45));
+      const n = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle('lit', i < n));
+    }
+    requestAnimationFrame(f);
+  })();
+
+  // pixel mosaic behind the networks row: squares twinkle, denser towards the right edge
+  const net = document.querySelector('.net');
+  if (net) {
+    const cv = document.createElement('canvas'); cv.className = 'px'; cv.setAttribute('aria-hidden', 'true'); net.prepend(cv);
+    const ctx = cv.getContext('2d'), S = 8; let cells = [], vis = false, W = 0, H = 0;
+    const build = () => {
+      const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      cells = [];
+      for (let x = 0; x < W; x += S) for (let y = 0; y < H; y += S) {
+        const dens = Math.pow(x / W, 2.2) * (.55 + .45 * Math.sin(y / H * Math.PI));
+        if (Math.random() < dens * .55) cells.push({x, y, ph: Math.random() * 6.28, sp: .6 + Math.random() * 1.8, hot: Math.random() < .04});
+      }
+    };
+    build(); addEventListener('resize', build);
+    new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) requestAnimationFrame(draw); }).observe(net);
+    function draw(t) {
+      if (!vis) return;
+      ctx.clearRect(0, 0, W, H);
+      for (const c of cells) {
+        const a = .5 + .5 * Math.sin(t / 1000 * c.sp + c.ph);
+        if (a < .25) continue;
+        ctx.fillStyle = c.hot ? `rgba(255,102,1,${(a * .55).toFixed(3)})` : `rgba(96,96,108,${(a * .28).toFixed(3)})`;
+        ctx.fillRect(c.x, c.y, S - 2, S - 2);
+      }
+      requestAnimationFrame(draw);
+    }
+  }
+})();
+
+// ===== hero: routing scheme follows the hovered dot =====
+(() => {
+  const svg = document.querySelector('.hgrid'), hero = document.querySelector('.hero');
+  const route = svg && svg.querySelector('.route'); if (!route) return;
+  const nb = route.querySelector('.node-active').getBBox(), ax = nb.x + nb.width / 2, ay = nb.y + nb.height / 2;
+  const lines = [...route.querySelectorAll('path[stroke]')], NODE = .18, RAY = .45, STEP = .05;
+  lines.forEach((l, i) => { l.style.setProperty('--len', Math.ceil(l.getTotalLength()) + 1); l.style.setProperty('--d', (NODE + i * STEP) + 's'); });
+  route.style.setProperty('--lbl', (NODE + RAY + (lines.length - 1) * STEP + .1) + 's');
+  const centers = [...svg.querySelectorAll('.dots > path')].map(d => { const b = d.getBBox(); return {x: b.x + b.width / 2, y: b.y + b.height / 2}; });
+  let current = null;
+  const show = c => {
+    if (c === current) return; current = c;
+    route.classList.remove('is-drawn');
+    route.style.transform = `translate(${c.x - ax}px, ${c.y - ay}px)`;
+    void route.getBoundingClientRect();
+    route.classList.add('is-drawn');
+  };
+  const pick = (cx, cy) => {
+    const m = svg.getScreenCTM(); if (!m) return;
+    const pt = new DOMPoint(cx, cy).matrixTransform(m.inverse());
+    let best = null, bd = 31 * 31;
+    for (const c of centers) { const dd = (c.x - pt.x) ** 2 + (c.y - pt.y) ** 2; if (dd < bd) { bd = dd; best = c; } }
+    if (best) show(best);
+  };
+  hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') pick(e.clientX, e.clientY); });
+  hero.addEventListener('pointerdown', e => pick(e.clientX, e.clientY));
+  const home = centers.reduce((a, c) => ((c.x - ax) ** 2 + (c.y - ay) ** 2 < (a.x - ax) ** 2 + (a.y - ay) ** 2 ? c : a), centers[0]);
+  // first draw once the preloader has lifted
+  const start = () => document.documentElement.classList.contains('ready') || !document.documentElement.classList.contains('mo') ? show(home) : requestAnimationFrame(start);
+  start();
+})();
+
+// ===== Why block: tab indicator follows scroll, live panels =====
+(() => {
+  const tabs = document.querySelector('#why .tabs'); if (!tabs) return;
+  const btns = [...tabs.querySelectorAll('.tab')], feats = btns.map(b => document.getElementById(b.dataset.go));
+  const ind = document.createElement('span'); ind.className = 'tind'; tabs.appendChild(ind);
+  let cur = -1;
+  const setTab = i => { if (i === cur) return; cur = i; btns.forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-selected', j === i); });
+    ind.style.left = btns[i].offsetLeft + 'px'; ind.style.width = btns[i].offsetWidth + 'px'; };
+  const sync = () => { const line = innerHeight * .45; let i = 0; feats.forEach((f, j) => { if (f.getBoundingClientRect().top <= line) i = j; }); setTab(i); };
+  addEventListener('scroll', sync, {passive: true}); addEventListener('resize', () => { const i = cur; cur = -1; setTab(i < 0 ? 0 : i); }); sync();
+
+  const MO = document.documentElement.classList.contains('mo');
+  const seen = new Map();
+  const io = new IntersectionObserver(es => es.forEach(e => seen.set(e.target, e.isIntersecting)), {threshold: .25});
+  feats.forEach(f => { io.observe(f); f.querySelectorAll('.blk').forEach((b, i) => b.style.setProperty('--bi', i)); });
+  const vis = f => seen.get(f) && !document.hidden;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  // 1 · gateway performance: bars breathe around their values
+  const bars = [...feats[0].querySelectorAll('.bar i')], base = bars.map(b => parseFloat(b.style.width));
+  if (MO) setInterval(() => { if (!vis(feats[0])) return; bars.forEach((b, i) => b.style.width = (base[i] + (Math.random() * 8 - 4)).toFixed(1) + '%'); }, 1800);
+
+  // 2 · multi-acquiring: "Connect" onboards Acquirer C (click, or by itself while in view)
+  const row = feats[1].querySelector('.prow:last-child'), sub = row.querySelector('.ptx p:last-child'), btn = row.querySelector('.cbtn');
+  let busy = false;
+  const connect = async () => {
+    if (busy) return; busy = true;
+    btn.classList.add('ld'); btn.textContent = 'Connecting…'; row.classList.add('act');
+    await wait(1100);
+    const pill = document.createElement('span'); pill.className = 'pill g pop'; pill.textContent = 'Connected';
+    btn.replaceWith(pill); sub.textContent = 'Direct merchant account'; row.classList.remove('act');
+    await wait(3600);
+    pill.replaceWith(btn); btn.classList.remove('ld'); btn.textContent = 'Connect'; sub.textContent = 'Onboarding';
+    busy = false;
+  };
+  btn.addEventListener('click', connect);
+  if (MO) setInterval(() => { if (vis(feats[1])) connect(); }, 7000);
+
+  // 3 · dynamic routing: attempts A → B → C replay
+  const rows = [...feats[2].querySelectorAll('.prow')], pills = rows.map(r => r.querySelector('.pill'));
+  const fin = pills.map(p => [p.className, p.textContent]);
+  const foot = feats[2].querySelector('.rtxt').parentElement, ftxt = foot.querySelector('.rtxt');
+  const route = async () => {
+    pills.forEach(p => { p.className = 'pill p'; p.textContent = 'Pending'; });
+    foot.classList.remove('routed'); ftxt.textContent = 'REROUTING…';
+    await wait(600);
+    for (let i = 0; i < pills.length; i++) {
+      rows[i].classList.add('act'); pills[i].className = 'pill t'; pills[i].textContent = 'Trying…';
+      await wait(950);
+      pills[i].className = fin[i][0] + ' pop'; pills[i].textContent = fin[i][1]; rows[i].classList.remove('act');
+      await wait(250);
+    }
+    foot.classList.add('routed'); ftxt.textContent = 'ROUTED';
+  };
+  if (MO) (async function loop() {
+    while (true) { if (vis(feats[2])) { await route(); await wait(3200); } else await wait(500); }
+  })();
+})();
+
+// ===== product illustrations: layers follow the cursor a little =====
+(() => {
+  document.querySelectorAll('#p-fx .art>p').forEach((g, i, all) => { if (i < all.length - 1) { g.classList.add('fxg'); g.style.setProperty('--k', i); } });
+  if (!document.documentElement.classList.contains('mo') || !matchMedia('(hover: hover)').matches) return;
+  document.querySelectorAll('.card').forEach(card => {
+    const layers = [...card.querySelectorAll('.art>*')];
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width * 2 - 1, ny = (e.clientY - r.top) / r.height * 2 - 1;
+      layers.forEach((l, i) => { const d = 2 + (i % 4) * 1.6; l.style.translate = `${(nx * d).toFixed(2)}px ${(ny * d).toFixed(2)}px`; });
+    });
+    card.addEventListener('pointerleave', () => layers.forEach(l => l.style.translate = ''));
+  });
+})();
+</script>
+</body>
+</html>

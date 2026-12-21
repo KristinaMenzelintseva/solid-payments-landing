@@ -520,6 +520,9 @@ html.mo .word.in span:hover{transition:color 0s}
 .seg button:not(.on):hover{color:#fff;background:var(--s2)}
 .li{transition:background-color .3s}.li:hover{background:var(--s2)}
 .opt:not(.on):hover{background:var(--s1)}
+#ilead,#imock{transition:opacity .26s,filter .26s,translate .26s}
+#ilead.isw{opacity:0;filter:blur(6px);translate:0 6px}
+#imock.isw{opacity:.35;filter:blur(4px)}
 .opt div p:first-child,.opt>p{transition:color .3s}
 .opt:hover div p:first-child{color:#fff}
 .opt.on::before{animation:growY .45s var(--ease);transform-origin:top}
@@ -1160,7 +1163,7 @@ html.mo .ctapanel .wrap .wd.lit{color:#fff}
   <div class="head">
     <h2 class="h2 w797">Flexible Integration<br>for Developers</h2>
     <div class="col" style="gap:28px">
-      <p class="lead w504" style="letter-spacing:-.5px">Get to market faster with developer-friendly integration options tailored to your tech stack. Choose between our lightweight, high-performance Server-to-Server API or our secure, customizable Hosted Payment Pages (HPP). Backed by PCI-DSS Level 1 security and 24/7 dedicated support, Solid Payments is the definitive growth engine for your business.</p>
+      <p class="lead w504" id="ilead" style="letter-spacing:-.5px">Get to market faster with developer-friendly integration options tailored to your tech stack. Choose between our lightweight, high-performance Server-to-Server API or our secure, customizable Hosted Payment Pages (HPP). Backed by PCI-DSS Level 1 security and 24/7 dedicated support, Solid Payments is the definitive growth engine for your business.</p>
       <div class="row" style="gap:8px"><a href="#steps" class="btn pri">Learn more</a><a href="#integration" class="btn out">Our API</a></div>
     </div>
   </div>
@@ -1176,7 +1179,7 @@ html.mo .ctapanel .wrap .wd.lit{color:#fff}
     </div>
     <div class="ivis">
       <img class="cover" src="a/tex_light.png" alt="">
-      <div class="browser">
+      <div class="browser" id="imock">
         <div class="row" style="align-items:center;gap:6px;padding:14px 20px;border-bottom:1px solid var(--g20)">
           <img src="a/ell.svg" alt="" width="8" height="8"><img src="a/ell.svg" alt="" width="8" height="8"><img src="a/ell.svg" alt="" width="8" height="8">
           <p style="font-size:13px;line-height:1.375;letter-spacing:-.2px;color:var(--g60);white-space:nowrap">Your website</p>
@@ -1184,12 +1187,12 @@ html.mo .ctapanel .wrap .wd.lit{color:#fff}
           <div class="row" style="gap:6px;align-items:center"><img src="a/ell_green.svg" alt="" width="6" height="6"><p style="font-size:13px;line-height:1.375;letter-spacing:-.2px;color:var(--green)">Connected</p></div>
         </div>
         <div class="col" style="padding:24px;gap:12px;line-height:1.375;letter-spacing:-.2px">
-          <p style="font-size:16px">Checkout</p>
-          <p style="font-size:12px;color:var(--g60)">Order total</p>
-          <p style="font-size:26px;line-height:1.125;letter-spacing:-.5px">€2,291.50</p>
-          <div style="border:1px solid var(--g20);padding:10px 12px;font-size:13px;color:var(--g70)">**** **** ****</div>
-          <div style="background:var(--brand);padding:12px 0;text-align:center;font-weight:500;font-size:14px;color:var(--bg)">Pay</div>
-          <div class="row" style="gap:6px;font-size:11px;color:var(--g70)"><span style="border:1px solid var(--g20);padding:4px 8px">PCI-DSS L1</span><span style="border:1px solid var(--g20);padding:4px 8px">3DS v2</span></div>
+          <p style="font-size:16px" id="im-t">Checkout</p>
+          <p style="font-size:12px;color:var(--g60)" id="im-l">Order total</p>
+          <p style="font-size:26px;line-height:1.125;letter-spacing:-.5px" id="im-v">€2,291.50</p>
+          <div style="border:1px solid var(--g20);padding:10px 12px;font-size:13px;color:var(--g70)" id="im-f">**** **** ****</div>
+          <div style="background:var(--brand);padding:12px 0;text-align:center;font-weight:500;font-size:14px;color:var(--bg)" id="im-b">Pay</div>
+          <div class="row" style="gap:6px;font-size:11px;color:var(--g70)" id="im-g"><span style="border:1px solid var(--g20);padding:4px 8px">PCI-DSS L1</span><span style="border:1px solid var(--g20);padding:4px 8px">3DS v2</span></div>
         </div>
       </div>
     </div>
@@ -1531,8 +1534,46 @@ html.mo .ctapanel .wrap .wd.lit{color:#fff}
   document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
     (window.goTo ? window.goTo(document.getElementById(t.dataset.go)) : document.getElementById(t.dataset.go).scrollIntoView({block: 'start'}));
   }));
+
+  // integration options: description and example window follow the picked option
+  (() => {
+    const lead = document.getElementById('ilead'), mock = document.getElementById('imock'); if (!lead || !mock) return;
+    const $ = id => document.getElementById(id);
+    const D = [
+      [lead.innerHTML,
+        'POST /v1/payments', 'Response', '200 OK', 'status: "approved"', 'Send request', ['REST API', 'PCI-DSS L1']],
+      ['Launch faster with our secure, customizable Hosted Payment Pages (HPP). Match the checkout to your brand while card data stays on our PCI-DSS Level 1 infrastructure, so your compliance scope stays minimal.',
+        'Checkout', 'Order total', '€2,291.50', '**** **** ****', 'Pay', ['Hosted', 'Customizable']],
+      ['Bring the same secure checkout into your app with native Mobile SDKs for iOS and Android, including one-tap options like Apple Pay and Google Pay.',
+        'In-app checkout', 'Order total', '$129.00', 'Apple Pay · Google Pay', 'Pay in app', ['iOS', 'Android']],
+      ['Drop an embedded checkout Widget into any page in minutes. Customers pay without leaving your site, and every transaction still runs through our multi-acquiring routing.',
+        'Embedded checkout', 'Order total', '£84.00', '**** **** ****', 'Pay', ['Embedded', 'Customizable']],
+      ['Strong customer authentication with 3DS v2: trusted buyers pass frictionless, and a challenge appears only when the risk demands it, protecting approval rates and your bottom line.',
+        'Authentication', 'Result', 'Verified', 'Frictionless flow', 'Continue', ['3DS v2', 'SCA']],
+      ['Send funds straight back to customer cards with Original Credit Transfers (OCT), for refunds, winnings and rewards that arrive in near real time.',
+        'Credit transfer', 'Amount', '€350.00', 'Card **** 4821', 'Send funds', ['OCT', 'Real-time']],
+      ['Global disbursements to partners, sellers and customers from one integration, in multiple currencies and across the regions you already sell in.',
+        'Payouts', 'Batch total', '$12,400.00', '48 recipients · 6 currencies', 'Approve payout', ['Global', 'Multi-currency']],
+    ];
+    // option 1 (S2S) keeps the site's own intro text
+    const set = i => {
+      const [t, mt, ml, mv, mf, mb, tags] = D[i];
+      lead.innerHTML = t; $('im-t').textContent = mt; $('im-l').textContent = ml; $('im-v').textContent = mv;
+      $('im-f').textContent = mf; $('im-b').textContent = mb;
+      $('im-g').innerHTML = tags.map(g => `<span style="border:1px solid var(--g20);padding:4px 8px">${g}</span>`).join('');
+    };
+    const motion = document.documentElement.classList.contains('mo');
+    let tm = 0;
+    window.showIntegration = idx => {
+      const i = idx; clearTimeout(tm);
+      if (!motion) return set(i);
+      lead.classList.add('isw'); mock.classList.add('isw');
+      tm = setTimeout(() => { set(i); lead.classList.remove('isw'); mock.classList.remove('isw'); }, 260);
+    };
+    set(Math.max(0, [...document.querySelectorAll('.opt')].findIndex(o => o.classList.contains('on'))));
+  })();
   document.querySelectorAll('.opt').forEach(o => {
-    const pick = () => document.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === o));
+    const pick = () => { if (o.classList.contains('on')) return; document.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === o)); window.showIntegration && window.showIntegration([...o.parentElement.children].indexOf(o)); };
     o.addEventListener('click', pick);
     o.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
   });

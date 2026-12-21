@@ -563,8 +563,8 @@ html.mo:not(.ready) .hero *,html.mo:not(.ready) .nav{animation-play-state:paused
 
 /* footer laser */
 footer{position:relative;isolation:isolate;overflow:hidden}
-/* footer colour runs to both screen edges past the 1440px page */
-footer{border-image:linear-gradient(var(--g20) 0 1px,var(--s1) 1px) fill 0/0/0 100vmax}
+/* footer runs to both screen edges past the 1440px page; its content stays on the page grid */
+@media (min-width:1441px){footer{margin-inline:calc(720px - 50vw);padding-inline:calc(50vw - 680px)}}
 footer>*:not(#laser):not(.fglow){position:relative;z-index:1}
 #laser{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .fglow{position:absolute;z-index:0;left:50%;bottom:0;width:min(1180px,100%);height:420px;transform:translateX(-50%);pointer-events:none;background:radial-gradient(50% 75% at 50% 100%,#ff66013d,#ff660114 55%,#ff660100);filter:blur(40px)}

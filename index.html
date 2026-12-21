@@ -508,7 +508,7 @@ html.mo .word.in span:hover{transition:color 0s}
 .card,.cell,.post,.step,.opt,.kpi,.tab,.seg button{transition:background-color .4s var(--ease),color .3s}
 .card:hover{background:var(--s1)}
 .card .art{transition:translate .7s var(--ease)}
-.card:hover .art{translate:0 -6px}
+
 .card .ct{transition:color .3s}.card:hover .ct{color:var(--brand)}
 .cell:hover{background:var(--s1)}
 .cell p{transition:translate .45s var(--ease),color .3s}
@@ -598,14 +598,14 @@ html.mo .fvis.in .blk{animation:blkIn .8s var(--ease) backwards;animation-delay:
 #p-opt:hover .art>.ab:nth-child(2){transform-origin:50% 100%;animation:growUp .7s var(--ease)}
 #p-opt:hover .art>.ab:nth-child(3){transform-origin:50% 100%;animation:growUp .8s var(--ease) .1s backwards;filter:drop-shadow(0 0 10px #ff660199)}
 #p-opt:hover .art>.ab:nth-child(4),#p-opt:hover .art>.ab:nth-child(5){animation:drawX 1.1s var(--ease) .15s backwards}
-#p-fx:hover .art>p.fxg{animation:wave .6s var(--ease) both;animation-delay:calc(var(--k) * .05s)}
+#p-fx:hover .art>p.fxg{animation:glow .9s var(--ease) both;animation-delay:calc(var(--k) * .06s)}
 #p-fx .art>p.fxg{cursor:default}
-#p-fx .art>p.fxg:hover{color:var(--brand)!important;transform:scale(1.18)}
+#p-fx .art>p.fxg:hover{color:var(--brand)!important}
 #p-risk:hover .art>.ab:nth-child(7){animation:sway 1.8s ease-in-out infinite}
 #p-risk:hover .art>.ab:nth-child(8){animation:swayB 1.8s ease-in-out infinite}
 #p-fraud .art::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--brand),transparent);opacity:0;pointer-events:none}
 #p-fraud:hover .art::after{animation:scan 1.8s linear infinite}
-#p-fraud:hover .art>.ab:nth-child(9),#p-fraud:hover .art>.ab:nth-child(10),#p-fraud:hover .art>p:nth-child(11),#p-fraud:hover .art>p:nth-child(12){animation:shake .5s ease .6s}
+#p-fraud:hover .art>.ab:nth-child(9),#p-fraud:hover .art>.ab:nth-child(10){animation:flash 1.2s ease .5s}
 .cbx p{line-height:1.3}
 .cbx-id{left:0;top:6px;font-family:"Roboto Mono",monospace;font-size:11px!important;letter-spacing:.6px!important;color:var(--g60)}
 .cbx-amt{right:0;top:4px;font-size:14px!important;color:#fff}
@@ -629,11 +629,11 @@ html.mo #p-cb:hover .cbx-box{border-color:#ff660166}
 @keyframes cbFill{from{transform:scaleX(0)}}@keyframes cbFill2{from{transform:scaleX(0)}}
 @keyframes cbNode{from{background:var(--bg);border-color:var(--g40);scale:.6}}@keyframes cbNode2{from{background:var(--bg);border-color:var(--g40);scale:.6}}
 #p-mon:hover .art>.ab:nth-child(2){animation:drawX 1.4s cubic-bezier(.45,.05,.3,1)}
-#p-mon:hover .art>.ab:nth-child(3){animation:popIn .5s var(--ease) 1.2s backwards}
+#p-mon:hover .art>.ab:nth-child(3){animation:fadeIn .5s ease 1.2s backwards}
 html.mo #p-mon .art>.ab:nth-child(4){animation:pulse 1.6s ease-in-out infinite}
 @keyframes growUp{from{transform:scaleY(.35)}}
 @keyframes drawX{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}
-@keyframes wave{40%{transform:translateY(-5px)}}
+@keyframes glow{40%{color:var(--brand)}}@keyframes flash{40%{opacity:.55}}@keyframes fadeIn{from{opacity:0}}
 @keyframes sway{50%{transform:translateX(-7%)}}
 @keyframes swayB{50%{transform:translateX(-160%)}}
 @keyframes scan{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
@@ -1875,18 +1875,9 @@ vec3 bt=(1.-exp(-b))*env;float ba=max(max(bt.r,bt.g),bt.b);if(ba>.003){col=bt+co
   })();
 })();
 
-// ===== product illustrations: layers follow the cursor a little =====
+// ===== product illustrations: glyph hooks for the hover animation =====
 (() => {
   document.querySelectorAll('#p-fx .art>p').forEach((g, i, all) => { if (i < all.length - 1) { g.classList.add('fxg'); g.style.setProperty('--k', i); } });
-  if (!document.documentElement.classList.contains('mo') || !matchMedia('(hover: hover)').matches) return;
-  document.querySelectorAll('.card').forEach(card => {
-    const layers = [...card.querySelectorAll('.art>*')];
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width * 2 - 1, ny = (e.clientY - r.top) / r.height * 2 - 1;
-      layers.forEach((l, i) => { const d = 2 + (i % 4) * 1.6; l.style.translate = `${(nx * d).toFixed(2)}px ${(ny * d).toFixed(2)}px`; });
-    });
-    card.addEventListener('pointerleave', () => layers.forEach(l => l.style.translate = ''));
-  });
 })();
 </script>
 </body>

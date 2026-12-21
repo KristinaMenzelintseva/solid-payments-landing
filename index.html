@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A dark, responsive landing page for a payment orchestration platform called Solid Payments, built from a Figma design. It has a hero with a routing grid, product cards, feature panels, an integration mock-up, a live monitor chart, a blog and a footer, and reflows for tablets and phones with a menu button. Similar to a fintech or payment gateway marketing website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500&family=Inter:ital,wght@0,400;0,500;0,700;0,800;1,800&family=Inter+Tight:wght@300;400;600&family=Roboto+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500&family=Inter:ital,wght@0,400;0,500;0,700;0,800;1,800&family=Inter+Tight:wght@300;400;600&family=Roboto+Mono&family=DM+Sans:opsz,wght@9..40,500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#040406;--fg:#fff;--g20:#27272a;--g40:#60606c;--g60:#9194a1;--g70:#abaebb;--g80:#c9cbd4;--g90:#e3e4e9;--s1:#0a0a0c;--s2:#111114;--s3:#1c1c20;--brand:#ff6601;--blue:#1f6bff;--green:#3ddc84;--red:#ff5b5b;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -640,6 +640,15 @@ html.mo #p-mon .art>.ab:nth-child(4){animation:pulse 1.6s ease-in-out infinite}
 @keyframes shake{20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
 @keyframes popIn{from{transform:scale(.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){.art>*,.art::after{animation:none!important;transition:none!important}}
+/* floating "Check live website" pill (from the Figma frame) */
+.livepill{position:fixed;left:50%;bottom:24px;z-index:60;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;background:#202021;border-radius:1000px;color:#fff;text-decoration:none;box-shadow:0 12px 32px #0000008c;font-family:"DM Sans",Urbanist,sans-serif;font-weight:500;font-size:18px;line-height:24px;letter-spacing:-.7px;white-space:nowrap;font-variation-settings:"opsz" 14;transition:background-color .3s,translate .5s var(--ease),opacity .5s}
+.livepill i{width:32px;height:32px;border-radius:1000px;background:#ffffff33;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background-color .3s}
+.livepill i img{width:14.32px;height:14.32px;rotate:90deg;transition:rotate .5s var(--ease)}
+.livepill span{text-decoration:underline;text-decoration-thickness:from-font;text-underline-position:from-font}
+.livepill:hover{background:#2a2a2c}.livepill:hover i{background:var(--brand)}.livepill:hover i img{rotate:135deg}
+.livepill:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+html.mo .livepill{opacity:0;translate:-50% 24px}
+html.mo.ready .livepill{opacity:1;translate:-50% 0;transition-delay:0s,.6s,.6s}
 /* spade-style edge rulers with a scroll marker */
 .ruler{position:fixed;top:0;bottom:0;width:12px;z-index:40;pointer-events:none;display:none;background:repeating-linear-gradient(to bottom,var(--g20) 0 1px,transparent 1px 24px);-webkit-mask-image:linear-gradient(90deg,#000 50%,transparent 50%);mask-image:linear-gradient(90deg,#000 50%,transparent 50%)}
 .ruler.r{right:0;-webkit-mask-image:linear-gradient(90deg,transparent 50%,#000 50%);mask-image:linear-gradient(90deg,transparent 50%,#000 50%)}
@@ -1880,5 +1889,7 @@ vec3 bt=(1.-exp(-b))*env;float ba=max(max(bt.r,bt.g),bt.b);if(ba>.003){col=bt+co
   document.querySelectorAll('#p-fx .art>p').forEach((g, i, all) => { if (i < all.length - 1) { g.classList.add('fxg'); g.style.setProperty('--k', i); } });
 })();
 </script>
+<a class="livepill" id="livepill" href="https://kristinamenzelintseva.github.io/solid-payments-landing/" target="_blank" rel="noopener"><i><img src="a/link.svg" alt="" width="14" height="14"></i><span>Check live website</span></a>
+<script>if (location.hostname === 'kristinamenzelintseva.github.io') document.getElementById('livepill').remove();</script>
 </body>
 </html>
